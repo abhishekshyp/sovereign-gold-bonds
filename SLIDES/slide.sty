@@ -1,0 +1,692 @@
+% ============================================================
+%  beamerthemeCPF.sty
+%  Centre for Public Finance -- Working Paper presentation theme
+%  Version 1.0 -- 24 July 2026
+% ------------------------------------------------------------
+%  Load with:
+%      \documentclass[9pt,aspectratio=169]{beamer}
+%      \usetheme{CPF}
+%
+%  Engine: pdfLaTeX.  Bibliography backend: bibtex.
+%
+%  Theme options -- \usetheme[<options>]{CPF}
+%      sectionpages | nosectionpages   automatic section divider slides
+%      bib          | nobib            load biblatex with the house style
+%      logo         | nologo           corner logo on content slides
+%  Defaults: sectionpages, bib, logo.
+%
+%  Naming convention
+%      \cpf...  lowercase   metadata setters, used once in the preamble
+%      \CPF...  capitalised content macros, used inside frames
+%
+%  Contents
+%      1  Identification and options
+%      2  Engine check, fonts, packages
+%      3  Bibliography backend
+%      4  Colour palette
+%      5  Typography helpers and Unicode fallbacks
+%      6  Metadata registers and setters
+%      7  Content macros and column types
+%      8  Canvas, geometry, chrome switches
+%      9  Base text hierarchy
+%     10  Footline
+%     11  Frame title
+%     12  Lists and blocks
+%     13  Table of contents and bibliography
+%     14  Title page and section divider
+%     15  Ready-made frames
+% ============================================================
+
+% ------------------------------------------------------------
+% 1  IDENTIFICATION AND OPTIONS
+%    \ifCPFsectionpages and \ifCPFlogo stay public: an author can
+%    flip either mid-document to exempt a run of slides.
+% ------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{slide}[2026/07/24 v1.0 CPF Working Paper presentation theme]
+
+\newif\ifCPFsectionpages  \CPFsectionpagestrue
+\newif\ifCPFlogo          \CPFlogotrue
+\newif\ifCPF@bib          \CPF@bibtrue
+\newif\ifCPF@startlogo    \CPF@startlogotrue
+
+\DeclareOptionBeamer{sectionpages}{\CPFsectionpagestrue}
+\DeclareOptionBeamer{nosectionpages}{\CPFsectionpagesfalse}
+\DeclareOptionBeamer{bib}{\CPF@bibtrue}
+\DeclareOptionBeamer{nobib}{\CPF@bibfalse}
+\DeclareOptionBeamer{logo}{\CPF@startlogotrue}
+\DeclareOptionBeamer{nologo}{\CPF@startlogofalse}
+\ProcessOptionsBeamer
+
+\ifCPF@startlogo\else\CPFlogofalse\fi
+
+% ------------------------------------------------------------
+% 2  ENGINE CHECK, FONTS AND PACKAGES
+%    professionalfonts stops Beamer from overriding the maths
+%    fonts; \familydefault makes the serif face the body face.
+%    UTF-8 input is the kernel default since 2018, so inputenc
+%    is not loaded.
+% ------------------------------------------------------------
+\RequirePackage{iftex}
+\ifPDFTeX
+\RequirePackage[T1]{fontenc}
+\else
+\PackageWarningNoLine{beamerthemeCPF}{%
+  This theme targets pdfLaTeX. Under XeLaTeX or LuaLaTeX the newpx
+fonts and the Unicode fallbacks below may not behave as intended}
+\fi
+
+\RequirePackage{newpxtext}
+\RequirePackage{newpxmath}
+\RequirePackage[scaled=0.88]{helvet}
+\RequirePackage{microtype}
+\RequirePackage{booktabs,tabularx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\usefonttheme{professionalfonts}
+\renewcommand{\familydefault}{\rmdefault}
+
+% ------------------------------------------------------------
+% 3  BIBLIOGRAPHY BACKEND
+%    natbib=true provides \citep and \citet as aliases for
+%    \parencite and \textcite. maxcitenames=2 shortens in-text
+%    citations to "et al." from three authors onward while the
+%    reference list keeps every name (maxbibnames=99). uniquelist=false
+%    stops biblatex from silently re-expanding a truncated author list
+%    for disambiguation, which would defeat maxcitenames.
+%    Pass "nobib" if you want to load biblatex yourself; loading
+%    it twice with different options raises an option clash.
+% ------------------------------------------------------------
+% Resolved at point of use so that "nobib" plus an author-loaded
+% biblatex still produces a working references slide.
+\newcommand{\CPF@printbib}{%
+  \@ifundefined{printbibliography}
+  {\PackageWarning{beamerthemeCPF}{%
+      biblatex is not loaded, so \string\CPFreferencesframe\space has
+  nothing to print}}%
+  {\printbibliography}%
+}
+
+\ifCPF@bib
+\RequirePackage[
+  backend=bibtex,      % was: biber
+  style=authoryear,
+  natbib=true,
+  sorting=nyt,
+  maxcitenames=2,
+  maxbibnames=99,      % uniquelist=false removed: the BibTeX backend cannot do it
+  doi=false,
+  isbn=false,
+  url=true,
+  eprint=false
+]{biblatex}
+\AtEveryCite{\color{CPFRed}}
+
+% Make the whole citation (author + year) one link to the reference
+% list, not just the year. authoryear links only the date by default.
+\DeclareFieldFormat{citehyperref}{%
+  \DeclareFieldAlias{bibhyperref}{noformat}% avoid nested links
+  \bibhyperref{#1}}
+\DeclareFieldFormat{textcitehyperref}{%
+  \DeclareFieldAlias{bibhyperref}{noformat}% avoid nested links
+  \bibhyperref{%
+    #1%
+    \ifbool{cbx:parens}
+      {\bibcloseparen\global\boolfalse{cbx:parens}}
+      {}}}
+\savebibmacro{cite}
+\savebibmacro{textcite}
+\renewbibmacro*{cite}{%
+  \printtext[citehyperref]{%
+    \restorebibmacro{cite}%
+    \usebibmacro{cite}}}
+\renewbibmacro*{textcite}{%
+  \ifboolexpr{
+    ( not test {\iffieldundef{prenote}} and
+      test {\ifnumequal{\value{citecount}}{1}} )
+    or
+    ( not test {\iffieldundef{postnote}} and
+      test {\ifnumequal{\value{citecount}}{\value{citetotal}}} )
+  }
+    {\DeclareFieldAlias{textcitehyperref}{noformat}}
+    {}%
+  \printtext[textcitehyperref]{%
+    \restorebibmacro{textcite}%
+    \usebibmacro{textcite}}}
+
+\AtBeginBibliography{%
+  \footnotesize
+  \setlength{\itemsep}{0.5\baselineskip}%
+  \setlength{\parskip}{0pt}%
+}
+\fi
+
+% ------------------------------------------------------------
+% 4  COLOUR PALETTE
+% ------------------------------------------------------------
+\definecolor{CPFRed}{HTML}{C1121F}
+\definecolor{CPFBlack}{HTML}{1E1E1E}
+\definecolor{CPFGray}{HTML}{808080}
+\definecolor{CPFMidGray}{HTML}{D8D6CF}
+\definecolor{CPFLightGray}{HTML}{F7F7F7}
+\definecolor{CPFPorcelain}{HTML}{FFFEF6}
+
+% Link colours are part of the house style and live here. Per-document
+% PDF metadata (pdftitle, pdfauthor, pdfsubject) belongs in the .tex.
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CPFRed,
+  urlcolor=CPFRed,
+  citecolor=CPFRed,
+  pdfpagemode=UseNone
+}
+
+% ------------------------------------------------------------
+% 5  TYPOGRAPHY HELPERS AND UNICODE FALLBACKS
+%    \DisplaySerif is TeX Gyre Pagella. If the tex-gyre bundle is
+%    absent it falls back to the newpx roman face, which is a close
+%    Palatino relative, rather than emitting font-shape warnings on
+%    every slide.
+% ------------------------------------------------------------
+\IfFileExists{t1qpl.fd}
+{\newcommand{\DisplaySerif}{\fontfamily{qpl}\selectfont}}
+{\newcommand{\DisplaySerif}{\rmfamily}%
+  \PackageWarningNoLine{beamerthemeCPF}{%
+    TeX Gyre Pagella (qpl) not found; \string\DisplaySerif\space falls
+    back to the default roman family. Install the tex-gyre bundle for
+the intended display face}}
+
+\newcommand{\DisplaySans}{\fontfamily{phv}\selectfont}
+
+\newcommand{\INR}{Rs.\,}
+\ifPDFTeX
+\DeclareUnicodeCharacter{20B9}{\INR}
+\DeclareUnicodeCharacter{2011}{-}
+\DeclareUnicodeCharacter{202F}{\,}
+\fi
+
+% ------------------------------------------------------------
+% 6  METADATA REGISTERS AND SETTERS
+%    Everything here is optional. Empty registers are skipped at
+%    typesetting time rather than printing blank lines.
+% ------------------------------------------------------------
+\newcommand{\CPF@number}{}
+\newcommand{\CPF@url}{}
+\newcommand{\CPF@email}{}
+\newcommand{\CPF@logofile}{cpf_logo.png}
+\newcommand{\CPF@sectionnote}{}
+\newcommand{\CPF@refsubtitle}{}
+
+\newcommand{\cpfnumber}[1]{\renewcommand{\CPF@number}{#1}}
+\newcommand{\cpfurl}[1]{\renewcommand{\CPF@url}{#1}}
+\newcommand{\cpfemail}[1]{\renewcommand{\CPF@email}{#1}}
+\newcommand{\cpflogo}[1]{\renewcommand{\CPF@logofile}{#1}}
+\newcommand{\cpfsectionnote}[1]{\renewcommand{\CPF@sectionnote}{#1}}
+\newcommand{\cpfrefsubtitle}[1]{\renewcommand{\CPF@refsubtitle}{#1}}
+
+% Logo is drawn only if the file is present, so the deck still
+% builds for an author who has not yet copied the artwork in.
+\newcommand{\CPF@drawlogo}[1]{%
+  \expandafter\IfFileExists\expandafter{\CPF@logofile}%
+  {\includegraphics[#1]{\CPF@logofile}}{}%
+}
+\AtBeginDocument{%
+  \expandafter\IfFileExists\expandafter{\CPF@logofile}{}%
+  {\PackageWarningNoLine{beamerthemeCPF}{%
+  Logo file '\CPF@logofile' not found; slides are built without it}}%
+}
+
+% ------------------------------------------------------------
+% 7  CONTENT MACROS AND COLUMN TYPES
+%    Beamer has no float environments, so exhibits are numbered
+%    manually here and Beamer's \caption settings are left alone --
+%    they would never be reached.
+% ------------------------------------------------------------
+\newcounter{cpffigure}
+\newcounter{cpftable}
+
+\newcommand{\CPFFigureCaption}[1]{%
+  \refstepcounter{cpffigure}%
+  {\DisplaySans\bfseries\color{CPFBlack}
+    Figure~\thecpffigure.\;
+  \textcolor{CPFGray}{#1}\par}
+  \vspace{0.15cm}
+}
+\newcommand{\CPFTableCaption}[1]{%
+  \refstepcounter{cpftable}%
+  {\DisplaySans\bfseries\color{CPFBlack}
+    Table~\thecpftable.\;
+  \textcolor{CPFGray}{#1}\par}
+  \vspace{0.15cm}
+}
+
+% Source or notes line, right-aligned under an exhibit.
+% Optional argument sets the width so the note ends flush with the
+% exhibit rather than with the slide margin.
+%   \CPFSource{...}                 full text width
+%   \CPFSource[0.80\textwidth]{...} matched to a narrower exhibit
+\newcommand{\CPFSource}[2][\linewidth]{%
+  \par\vspace{0.08cm}
+  \begin{minipage}{#1}
+    \raggedleft
+    \scriptsize
+    \itshape
+    \color{CPFGray}
+    #2\par
+  \end{minipage}
+}
+
+% Reusable message box.
+\newcommand{\CPFCallout}[2]{%
+  \begin{beamercolorbox}[
+      rounded=true,
+      sep=0.22cm,
+      wd=\linewidth
+    ]{block body alerted}
+    {\DisplaySans\bfseries\color{CPFRed}#1\par}
+    \vspace{0.05cm}
+    #2
+  \end{beamercolorbox}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+
+% ------------------------------------------------------------
+% 8  CANVAS, GEOMETRY AND CHROME SWITCHES
+%    The canvas colour fills the page, so the background template
+%    only carries the logo. \CPFplain and \CPFnofooter keep the
+%    chrome logic out of the document body and off the frame
+%    number, which would break whenever a front-matter slide is
+%    added or removed.
+% ------------------------------------------------------------
+\setbeamersize{text margin left=0.75cm,text margin right=0.75cm}
+\setlength{\parskip}{0.24\baselineskip}
+\setlength{\emergencystretch}{2em}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamercolor{background canvas}{bg=CPFPorcelain}
+
+\setbeamertemplate{background}{%
+  \ifCPFlogo
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt]
+    at ([xshift=-0.75cm,yshift=-0.50cm]current page.north east)
+    {\CPF@drawlogo{width=1.1cm}};
+  \end{tikzpicture}%
+  \fi
+}
+
+% Suppress the footer only (section dividers, references, closing).
+\newcommand{\CPFnofooter}{\setbeamertemplate{footline}{}}
+% Suppress footer and logo (title slide, contents).
+\newcommand{\CPFplain}{\CPFnofooter\CPFlogofalse}
+
+% ------------------------------------------------------------
+% 9  BASE TEXT HIERARCHY
+% ------------------------------------------------------------
+\setbeamercolor{normal text}{fg=CPFBlack,bg=CPFPorcelain}
+\setbeamerfont{normal text}{family=\rmfamily,size=\small}
+\setbeamercolor{structure}{fg=CPFRed}
+\setbeamercolor{alerted text}{fg=CPFRed}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+% ------------------------------------------------------------
+% 10  FOOTLINE
+%     Short title and current section at left, slide number at
+%     right; the right padding keeps the number clear of the logo.
+% ------------------------------------------------------------
+\setbeamercolor{footline}{fg=CPFGray,bg=CPFPorcelain}
+\setbeamerfont{footline}{family=\sffamily,size=\fontsize{7.7}{8.4}\selectfont}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[
+      wd=\paperwidth,
+      ht=0.48cm,
+      dp=0.48cm,
+      leftskip=0.75cm,
+      rightskip=0.75cm
+    ]{footline}
+    \usebeamerfont{footline}%
+    \insertshorttitle\;|\;\insertsectionhead
+    \hfill
+    \insertframenumber
+  \end{beamercolorbox}%
+}
+
+% ------------------------------------------------------------
+% 11  FRAME TITLE
+%     Palatino display face in CPF red over a fine rule.
+%     rightskip=2.2cm reserves the logo area; the logo itself is
+%     drawn once, by the background template above.
+%
+%     KEEP bg EMPTY. The frame-title beamercolorbox spans the full
+%     paper width and is painted after the background, so an opaque
+%     bg -- even in the canvas colour -- crops the top of the logo.
+%     The canvas already supplies CPFPorcelain.
+% ------------------------------------------------------------
+\setbeamercolor{frametitle}{fg=CPFRed,bg=}
+\setbeamercolor{framesubtitle}{fg=CPFRed,bg=}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size=\fontsize{16}{19}\selectfont}
+\setbeamerfont{framesubtitle}{family=\rmfamily,series=\mdseries,size=\fontsize{7.7}{9}\selectfont}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[
+      wd=\paperwidth,
+      leftskip=0.75cm,
+      rightskip=2.2cm,
+      sep=0pt
+    ]{frametitle}
+
+    \vspace{0.28cm}
+
+    {\DisplaySerif\usebeamerfont{frametitle}\insertframetitle\par}
+
+    \vspace{0.18cm}
+
+    % The struts fix the height of the subtitle line whether or not the
+    % frame has a subtitle, so the rule sits at a constant depth on every
+    % slide. Without them a subtitle-less frame lifts the rule by ~17pt,
+    % straight through the logo gutter.
+    {\DisplaySans\usebeamerfont{framesubtitle}%
+      \usebeamercolor[fg]{framesubtitle}%
+    \strut\insertframesubtitle\strut\par}
+
+    \vspace{-0.30cm}
+
+    {\color{CPFRed}\rule{\dimexpr\paperwidth-1.53cm\relax}{0.45pt}\par}
+    % Sets the gap between the rule and the first body line.
+    % Less negative pushes the body down.
+    \vspace{-1pt}
+  \end{beamercolorbox}%
+}
+
+% ------------------------------------------------------------
+% 12  LISTS AND BLOCKS
+% ------------------------------------------------------------
+\setbeamertemplate{itemize item}{\color{CPFRed}\raisebox{0.18ex}{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\color{CPFRed}\raisebox{0.18ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{enumerate item}{%
+  {\DisplaySans\bfseries\color{CPFRed}\insertenumlabel.}%
+}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+\setlength{\leftmargini}{1.15em}
+\setlength{\leftmarginii}{1.05em}
+
+\setbeamercolor{block title}{fg=CPFRed,bg=CPFLightGray}
+\setbeamercolor{block body}{fg=CPFBlack,bg=CPFLightGray}
+\setbeamerfont{block title}{family=\sffamily,series=\bfseries,size=\small}
+\setbeamerfont{block body}{size=\small}
+\setbeamercolor{block title alerted}{fg=CPFPorcelain,bg=CPFRed}
+\setbeamercolor{block body alerted}{fg=CPFBlack,bg=CPFLightGray}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ------------------------------------------------------------
+% 13  TABLE OF CONTENTS AND BIBLIOGRAPHY
+%     Beamer's "bibliography entry ..." colours DO reach the
+%     biblatex output; without them the journal and page range
+%     inherit structure red. The "bibliography item" colour is
+%     inert because the item template below is empty.
+% ------------------------------------------------------------
+\setbeamercolor{section in toc}{fg=CPFBlack}
+\setbeamerfont{section in toc}{family=\rmfamily,size=\small}
+\setbeamertemplate{section in toc}{%
+  \leavevmode
+  \makebox[1.8em][l]{%
+    \DisplaySans\bfseries\color{CPFRed}\inserttocsectionnumber.%
+  }%
+  \inserttocsection\par
+}
+
+\setbeamertemplate{bibliography item}{}
+\setbeamercolor{bibliography entry author}{fg=CPFBlack}
+\setbeamercolor{bibliography entry title}{fg=CPFBlack}
+\setbeamercolor{bibliography entry location}{fg=CPFGray}
+\setbeamercolor{bibliography entry note}{fg=CPFGray}
+
+% ------------------------------------------------------------
+% 14  TITLE PAGE AND SECTION DIVIDER
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+%  FUNDERS STRIP (title slide only)
+%  A full-width band at the very bottom of the title slide:
+%      rule -> affiliations -> label -> logos.
+%  The logos are listed in \CPF@funderfiles and drawn at a common
+%  HEIGHT so their visual weight is balanced regardless of aspect
+%  ratio. pdfLaTeX cannot embed SVG, so supply each logo as PDF (or
+%  PNG) sitting beside slide.tex. Each file is guarded by
+%  \IfFileExists: any that is absent is skipped, and if none is
+%  present the title page falls back to the original bottom-left
+%  affiliation band, so decks without funder artwork are unchanged.
+%
+%  Author-facing setters (all optional; call once in the preamble):
+%      \cpffunderfiles{a.pdf,b.pdf,c.pdf}  comma list, NO spaces
+%      \cpffunderlabel{Funded by}          empty {} hides the label
+%      \cpffunderheight{0.9cm}             common logo height
+%      \cpffundergap{1.2cm}                gap between logos
+% ------------------------------------------------------------
+\newcommand{\CPF@funderfiles}{logo/funder_iitr.png,logo/funder_gates.png,logo/funder_xkdr.pdf}
+\newcommand{\CPF@funderlabel}{}
+\newcommand{\CPF@funderht}{0.7cm}
+\newcommand{\CPF@fundergap}{1.7cm}
+
+% The IITR mark reads a touch small at the common funder height, so it is
+% drawn slightly taller than the rest. \CPF@iitrfile must match the entry
+% for it in \CPF@funderfiles exactly; \CPF@iitrht is its own height.
+\newcommand{\CPF@iitrfile}{logo/funder_gates.png}
+\newcommand{\CPF@iitrht}{0.4cm}
+ 
+\newcommand{\cpffunderfiles}[1]{\renewcommand{\CPF@funderfiles}{#1}}
+\newcommand{\cpffunderlabel}[1]{\renewcommand{\CPF@funderlabel}{#1}}
+\newcommand{\cpffunderheight}[1]{\renewcommand{\CPF@funderht}{#1}}
+\newcommand{\cpffundergap}[1]{\renewcommand{\CPF@fundergap}{#1}}
+\newcommand{\cpfiitrheight}[1]{\renewcommand{\CPF@iitrht}{#1}}
+
+% Scans \CPF@funderfiles, sets \ifCPF@funderspresent, and assembles
+% the logo row (with gaps between present logos) into \CPF@funderrow.
+% Resolved at title-draw time so \IfFileExists sees the real folder.
+\newif\ifCPF@funderspresent
+\newcommand{\CPF@funderrow}{}
+\newcommand{\CPF@appendfunder}[1]{%
+  \def\CPF@thisname{#1}%
+  \ifx\CPF@thisname\CPF@iitrfile
+  \g@addto@macro\CPF@funderrow{%
+    \raisebox{-0.5\height}{\includegraphics[height=\CPF@iitrht]{#1}}%
+  }%
+  \else
+  \g@addto@macro\CPF@funderrow{%
+    \raisebox{-0.5\height}{\includegraphics[height=\CPF@funderht]{#1}}%
+  }%
+  \fi
+}
+
+\newcommand{\CPF@buildfunderrow}{%
+  \CPF@funderspresentfalse
+  \let\CPF@funderrow\@empty
+  \@for\CPF@thisfunder:=\CPF@funderfiles\do{%
+    \IfFileExists{\CPF@thisfunder}{%
+      \ifCPF@funderspresent
+      \g@addto@macro\CPF@funderrow{\hspace{\CPF@fundergap}}%
+      \fi
+      \CPF@funderspresenttrue
+      \expandafter\CPF@appendfunder\expandafter{\CPF@thisfunder}%
+    }{%
+      \PackageWarningNoLine{beamerthemeCPF}{%
+      Funder logo '\CPF@thisfunder' not found; it is skipped}%
+    }%
+  }%
+}
+
+% The strip itself: label (unless empty) then the centred logo row.
+\newcommand{\CPF@drawfundersstrip}{%
+  \ifCPF@funderspresent
+  \vspace{0.28cm}%
+  \ifx\CPF@funderlabel\@empty\else
+  {\DisplaySans\fontsize{6}{7.2}\selectfont\color{CPFGray}\CPF@funderlabel\par}%
+  \vspace{0.14cm}%
+  \fi
+  \makebox[\linewidth][c]{\CPF@funderrow}%
+  \fi
+}
+
+\setbeamertemplate{title page}{%
+  \vspace{-1cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \vspace{-0.52cm}
+      \CPF@drawlogo{height=1.2cm}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \raggedleft
+	\vspace{-0.15cm}
+      {\DisplaySans\fontsize{7.2}{8.4}\selectfont\color{CPFBlack}%
+        Date: \insertdate\par
+        \ifx\CPF@number\@empty\else
+        Working Paper No. \CPF@number\par
+        \fi
+        \ifx\CPF@url\@empty\else
+        \href{\CPF@url}{\color{CPFRed}\CPF@url}\par
+      \fi}
+    \end{column}
+  \end{columns}
+
+  \vspace{1cm}
+
+  {\DisplaySerif\fontsize{18}{21}\selectfont\bfseries\color{CPFRed}%
+  \inserttitle\par}
+
+  \vspace{0.10cm}
+
+  {\DisplaySerif\fontsize{9}{11}\selectfont\bfseries\color{CPFBlack}%
+  \insertsubtitle\par}
+
+  \vspace{0.25cm}
+
+  {\DisplaySerif\fontsize{7}{9}\selectfont\color{CPFGray}%
+  \insertauthor\par}
+
+  % Bottom band. With funder logos present it becomes a full-width
+  % stack (rule -> affiliations -> funders strip) pinned to the very
+  % bottom; without them it is the original bottom-left affiliation
+  % band, so existing decks are untouched.
+  \CPF@buildfunderrow
+\ifCPF@funderspresent
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south] at ([yshift=0.45cm]current page.south) {
+      \begin{minipage}{\dimexpr\paperwidth-1.5cm\relax}
+
+        {\DisplaySans\fontsize{6}{7.2}\selectfont\color{CPFGray}
+        \insertinstitute\par}
+
+        
+        {\color{CPFRed}\rule{\linewidth}{0.2pt}\par}
+
+        \CPF@drawfundersstrip
+
+      \end{minipage}
+    };
+  \end{tikzpicture}
+  \else
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west] at ([xshift=0.65cm,yshift=0.60cm]current page.south west) {
+      \begin{minipage}{0.8\textwidth}
+        {\color{CPFGray}\rule{0.30\textwidth}{0.2pt}\par}
+        \vspace{0.08cm}
+        {\DisplaySans\fontsize{6}{7.2}\selectfont\color{CPFGray}
+        \insertinstitute\par}
+      \end{minipage}
+    };
+  \end{tikzpicture}
+  \fi
+}
+
+\setbeamertemplate{section page}{%
+  \vfill
+  {\DisplaySans\fontsize{8}{10}\selectfont\bfseries\color{CPFRed}%
+  SECTION \insertsectionnumber\par}
+  \vspace{-0.35cm}
+  {\color{CPFRed}\rule{1.28cm}{0.50pt}\par}
+  \vspace{0.10cm}
+  {\DisplaySerif\fontsize{18}{21}\selectfont\bfseries%
+  \color{CPFBlack}{\insertsection}\par}
+  \ifx\CPF@sectionnote\@empty\else
+  \vspace{0.10cm}
+  {\DisplaySerif\fontsize{9}{11}\selectfont\color{CPFGray}%
+  \CPF@sectionnote\par}
+  \fi
+  \vfill
+}
+
+\AtBeginSection[]{
+  \ifCPFsectionpages
+  {
+    \CPFnofooter
+    \begin{frame}[plain]
+      \sectionpage
+    \end{frame}
+  }
+  \fi
+}
+
+% ------------------------------------------------------------
+% 15  READY-MADE FRAMES
+%     Each wraps the chrome switches so the document body never
+%     has to manipulate Beamer templates directly.
+%       \CPFtitleframe
+%       \CPFtocframe[<title>]
+%       \CPFreferencesframe[<title>]
+%       \CPFclosingframe[<subtitle>]
+% ------------------------------------------------------------
+\newcommand{\CPFtitleframe}{%
+  {\CPFplain
+    \begin{frame}[plain]
+      \titlepage
+  \end{frame}}%
+}
+
+\newcommand{\CPFtocframe}[1][Table of Contents]{%
+  {\CPFnofooter
+    \begin{frame}[plain,t]{#1}
+      \vspace{0.15cm}
+      \tableofcontents[hideallsubsections]
+  \end{frame}}%
+}
+
+\newcommand{\CPFreferencesframe}[1][References]{%
+  {\CPFnofooter
+    \begin{frame}[allowframebreaks,t]{#1}
+      \expandafter\framesubtitle\expandafter{\CPF@refsubtitle}%
+      \CPF@printbib
+  \end{frame}}%
+}
+
+\newcommand{\CPFclosingframe}[1][Questions?]{%
+  {\CPFnofooter
+    \begin{frame}[plain]
+      \vfill
+      {\DisplaySerif\fontsize{20}{23}\selectfont\bfseries\color{CPFBlack}%
+      Thank you\par}
+      \vspace{0.10cm}
+      {\DisplaySerif\fontsize{10}{11}\selectfont\color{CPFGray}%
+      #1\par}
+      \vspace{0.30cm}
+      {\DisplaySans\fontsize{8}{10}\selectfont\color{CPFBlack}%
+        \ifx\CPF@email\@empty\else
+        \href{mailto:\CPF@email}{\color{CPFRed}\CPF@email}%
+        \fi
+        \ifx\CPF@url\@empty\else
+        \ifx\CPF@email\@empty\else\,\,\(\cdot\)\,\,\fi
+        \href{\CPF@url}{\color{CPFRed}\CPF@url}%
+      \fi\par}
+      \vfill
+  \end{frame}}%
+}
+
+\endinput

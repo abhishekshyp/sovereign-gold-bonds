@@ -1,0 +1,984 @@
+% ============================================================
+%  Paper gold, hidden risks -- conference presentation
+%  CPF Working Paper No. CPF-WP-2026-02
+% ------------------------------------------------------------
+%  Build:  latexmk -pdf slide
+%    (or pdflatex -> bibtex -> pdflatex -> pdflatex)
+%  Requires slide.sty, references.bib, logo/cpf_logo.png
+% ============================================================
+
+\documentclass[9pt,aspectratio=169]{beamer}
+\usepackage{slide}
+\usepackage{pgfplots}
+\usepackage{colortbl}
+\pgfplotsset{compat=1.17}
+
+% ============================================================
+% METADATA
+% ============================================================
+\cpfnumber{CPF-WP-2026-02}
+\cpfurl{https://cpfresearch.org/research/sovereign-gold-bonds-india}
+\cpfemail{abhishek.kashyap@cpfresearch.org}
+\cpflogo{./logo/cpf_logo.png}
+\cpfrefsubtitle{Sources cited in this presentation}
+\addbibresource{references.bib}
+
+\renewcommand{\CPFtocframe}[1][Table of Contents]{%
+	{\CPFnofooter
+		\begin{frame}[plain,t]{#1}
+			\vspace{0.15cm}
+			\tableofcontents[hideallsubsections]
+	\end{frame}}%
+}
+
+\title[Paper gold, hidden risks]{Paper gold, hidden risks}
+\subtitle{Fiscal costs and policy lessons from India's sovereign gold bond programme}
+\author[Kashyap and Singh]{%
+  \texorpdfstring
+  {Abhishek Kashyap\textsuperscript{1} \(\cdot\) Manish K. Singh\textsuperscript{1,2}}
+  {Abhishek Kashyap and Manish K. Singh}%
+}
+\institute{%
+  \textsuperscript{1} Department of Humanities and Social Sciences, Indian Institute of Technology Roorkee
+  \\
+  \textsuperscript{2} Visiting Research Fellow, XKDR Forum
+}
+\date{30 November 2026}
+
+\hypersetup{
+  pdfauthor={Abhishek Kashyap and Manish K. Singh},
+  pdftitle={Paper gold, hidden risks},
+  pdfsubject={CPF Working Paper CPF-WP-2026-02}
+}
+
+% ---- helpers ------------------------------------------------
+\newcommand{\hl}[1]{\textcolor{CPFRed}{\textbf{#1}}}
+% headline number + caption
+\newcommand{\CPFbig}[3]{%
+  {\DisplaySerif\fontsize{24}{26}\selectfont\bfseries\color{#1}#2\par}
+  \vspace{0.06cm}
+  {\DisplaySans\scriptsize\color{CPFGray}#3\par}}
+% small red step number
+\newcommand{\CPFstep}[1]{{\DisplaySans\bfseries\color{CPFRed}#1}}
+% quotation box for official statements
+\newcommand{\CPFquote}[2]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=5pt]{block body}
+    {\small\itshape\color{CPFBlack}``#1''\par}
+    \vspace{0.06cm}
+    {\raggedleft\scriptsize\color{CPFGray}#2\par}
+  \end{beamercolorbox}}
+
+\begin{document}
+
+\CPFtitleframe
+\CPFtocframe
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+% ------------------------------------------------------------
+% Slide 2: gold from a macro perspective
+% ------------------------------------------------------------
+\begin{frame}[t,label=goldmacro]{Why would a government issue a gold bond?}
+  \framesubtitle{Gold from a macro perspective}
+
+  Sovereign Gold Bonds (SGBs) are government securities denominated in grams of gold, with their redemption value linked to the prevailing market price of the corresponding quantity of gold. They serve as an alternative to holding physical gold \citep{RBIFAQ}.
+
+  \vspace{0.15cm}
+  \begin{itemize}
+    \item Gold is the second-largest household asset after property: 11\% of average household wealth, against 77\% in real estate \citep{RBIHFC2017}.
+    \vspace{0.08cm}
+    \item Households hold $\sim$25,000 tonnes of gold, worth $\approx$\,US\$3.8 trillion, close to India's nominal GDP \citep{SaneSingh2025}.
+      \hyperlink{goldstockcalc}{{\DisplaySans\scriptsize\color{CPFRed}[Calculation $\rightarrow$\,A1]}}
+    \vspace{0.08cm}
+    \item India mines almost no gold; virtually every gram must be imported \citep{Reddy2002,Prasad2014}.
+    \vspace{0.08cm}
+    \item In numbers: India's gold import bill has run at US\$28--72 billion a year over the past decade, with a record US\$72 billion in FY2025--26, about 9\% of total merchandise imports \citep{LS2025gold,PTI2026share,PTI2026gold}.
+      \mbox{\hyperlink{goldimportsdata}{{\DisplaySans\scriptsize\color{CPFRed}[Data $\rightarrow$\,A2]}}}
+    \vspace{0.08cm}
+    \item Because gold is priced in US dollars worldwide, its rupee price compounds two forces: the dollar price of gold and the depreciation of the rupee.
+  \end{itemize}
+
+  \vfill
+  \hyperlink{datasources}{{\DisplaySans\scriptsize\color{CPFRed}[Note on data sources $\rightarrow$\,A4]}}
+\end{frame}
+
+% ------------------------------------------------------------
+% Slide 3: the gold--CAD--currency loop
+% ------------------------------------------------------------
+\begin{frame}[t,label=goldcadloop]{The gold--CAD--currency loop}
+  \framesubtitle{Gold is at once a cultural asset and a macroeconomic liability \citep{Reddy2002}}
+
+  \vspace{0.2cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item[\CPFstep{1}] Households buy gold for savings, inflation protection, ritual and collateral.
+        \item[\CPFstep{2}] With no domestic supply, higher demand means \textbf{higher imports}.
+        \item[\CPFstep{3}] Imports widen the trade deficit and hence the \textbf{current account deficit}.
+        \item[\CPFstep{4}] A wider CAD raises demand for dollars, putting \textbf{depreciation pressure} on the rupee.
+        \item[\CPFstep{5}] A weaker rupee raises the \textbf{rupee price of gold}. Because households hold gold precisely as a hedge against depreciation, demand rises again.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \CPFFigureCaption{The gold--CAD--currency feedback loop in India.}
+      \begin{center}
+      \begin{tikzpicture}[
+          box/.style={draw=CPFRed, fill=white, rounded corners=2pt, line width=0.5pt,
+                      minimum width=2.5cm, minimum height=0.6cm, align=center,
+                      font=\DisplaySans\scriptsize, text=CPFBlack},
+          arr/.style={-{Stealth[length=4pt]}, draw=CPFRed, line width=0.5pt}
+        ]
+        \node[box] (b1) at (0,0)      {\CPFstep{1}\; Gold demand $\uparrow$};
+        \node[box] (b2) at (4.3,0)    {\CPFstep{2}\; Gold imports $\uparrow$};
+        \node[box] (b3) at (4.3,-1.5) {\CPFstep{3}\; CAD widens};
+        \node[box] (b4) at (0,-1.5)   {\CPFstep{4}\; Rupee depreciates};
+        \node[box, minimum width=3.2cm] (b5) at (2.4,-2.8)
+          {\CPFstep{5}\; Rupee gold price $\uparrow$;\\ gold more attractive as a hedge};
+        \node[font=\DisplaySans\tiny\itshape, text=CPFGray] at (2.15,-0.75) {self-reinforcing};
+
+        \draw[arr] (b1) -- (b2);
+        \draw[arr] (b2) -- (b3);
+        \draw[arr] (b3) -- (b4);
+        \draw[arr] ([xshift=0.8cm]b4.south) -- ([xshift=0.8cm]b4.south |- b5.north);
+        \coordinate (L) at (-1.6,0);
+        \draw[arr] (b5.west) -| (L) -- (b1.west);
+      \end{tikzpicture}
+      \end{center}
+      \CPFSource{Source: authors' schematic, following \citet{Prasad2014}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------
+% Slide 4: the 2013 environment
+% ------------------------------------------------------------
+\begin{frame}[t,label=env2013]{The environment in which SGBs were conceived}
+  \framesubtitle{Back in 2013}
+
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item Taper tantrum (2013): the prospect of the US Federal Reserve slowing its bond purchases triggered capital outflows from emerging markets with large external financing needs.
+    \vspace{0.15cm}
+    \item India was exposed: a CAD of 4.8\% of GDP, driven in substantial part by gold imports that made up nearly one-third of the trade deficit \citep{EPW2005,BIS2013}.
+    \vspace{0.15cm}
+    \item The rupee lost almost 20\% of its value, import costs surged, and India was grouped among the ``Fragile Five'' emerging economies \citep{BIS2013}.
+  \end{itemize}
+
+  \vspace{0.25cm}
+  \CPFstep{The policy response}\par
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item The RBI's ``20:80'' rule required 20\% of imported gold to be re-exported as jewellery before further imports.
+    \vspace{0.15cm}
+    \item The import duty on gold was raised from 4\% in 2012 to 10\% in 2013 \citep{WGC2024_gold_import_duty_india}.
+      \hyperlink{dutychronology}{{\DisplaySans\scriptsize\color{CPFRed}[Chronology $\rightarrow$\,A3]}}
+    \vspace{0.15cm}
+    \item The Sovereign Gold Bond scheme was announced in the Union Budget 2015--16 \citep{PIB2015}.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Slide 5: research questions
+% ------------------------------------------------------------
+\begin{frame}[t,label=researchqs]{Three research questions}
+  \framesubtitle{What this paper asks}
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item[\CPFstep{1}] Fiscal cost of SGBs: How costly were Sovereign Gold Bonds compared to conventional government borrowing?
+    \vspace{0.4cm}
+    \item[\CPFstep{2}] Market consequences: Did SGBs achieve their objectives of reducing gold imports and encouraging households to invest in financial assets, or did they create distortions in India's gold investment market?
+    \vspace{0.4cm}
+    \item[\CPFstep{3}] Macroeconomic risks: What risks does the government face when its debt is linked to volatile gold prices, and what does the SGB experience tell us about government financial product design?
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Policy architecture}
+% ============================================================
+
+% ------------------------------------------------------------
+% Policy architecture, slide 1: objectives of the scheme
+% ------------------------------------------------------------
+\begin{frame}[t,label=sgbobjectives]{Objectives of the SGB scheme}
+  \framesubtitle{What the scheme set out to achieve}
+
+  \CPFstep{Stated aims}\par
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item \textit{``reduce the demand for physical gold and shift a part of the gold imported every year for investment purposes into financial savings through Gold Bonds''} \citep{PIB2015}
+    \vspace{0.15cm}
+    \item \textit{``to mobilize the gold held by households and institutions in the country to put this gold into productive use and in the long run to reduce the current account deficit by reducing the country's reliance on the imports of gold''} \citep{PIB2018}
+  \end{itemize}
+
+  \vspace{0.2cm}
+  \CPFstep{Three objectives}\par
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item External-sector stability: each rupee invested in an SGB was meant to be one less rupee spent on imported metal.
+    \vspace{0.15cm}
+    \item Financialisation of household savings: converting even a fraction of household gold into paper claims would deepen the formal financial system.
+    \vspace{0.15cm}
+    \item Cheaper government borrowing: with a 2.5\% coupon, the effective cost could undercut G-secs, provided gold prices stayed flat or fell. The SGB was thus both a financial-inclusion product and a debt-management experiment.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Policy architecture, slide 2: instrument design and use of proceeds
+% ------------------------------------------------------------
+\begin{frame}[t,label=sgbdesign]{Instrument design}
+  \framesubtitle{How the sovereign gold bond works}
+
+  \begin{itemize}
+    \item Government securities denominated in grams of gold, issued by the RBI on behalf of the Government of India under the Government Securities Act, 2006 \citep{RBIFAQ}.
+    \vspace{0.1cm}
+    \item Issued in multiples of one gram; annual ceiling of 4\,kg for individuals and HUFs and 20\,kg for trusts. Tenure of eight years, with an exit option from the fifth year.
+    \vspace{0.1cm}
+    \item Fixed coupon of 2.50\% p.a. (2.75\% for the first five tranches), paid semi-annually; taxable at slab rates.
+    \vspace{0.1cm}
+    \item Redeemed at the simple average of the IBJA 999-purity closing price over the three business days before redemption, so the investor receives the full gold-price appreciation.
+    \vspace{0.1cm}
+    \item Capital gains at maturity exempt from tax; tradable on exchanges and eligible as loan collateral.
+  \end{itemize}
+
+  \vfill
+  \CPFCallout{For the investor}{Together, these features (a sovereign guarantee, a fixed coupon, gold-price appreciation, tax-exempt capital gains at maturity and collateral eligibility) placed SGBs ahead of other forms of gold investment on almost every parameter.}
+\end{frame}
+
+% ------------------------------------------------------------
+% Policy architecture, slide 4: SGB issuance by year
+% ------------------------------------------------------------
+\begin{frame}[t,label=sgbissuance]{SGB issuance by year}
+  \framesubtitle{Amount raised through SGBs, Rs.\ crore, FY2016 to FY2024}
+
+      {\footnotesize\renewcommand{\arraystretch}{1.02}
+      \begin{tabularx}{\linewidth}{@{}Y R R R@{}}
+        \toprule
+        Fiscal year & Raised & Share (\%) & Cumulative \\
+        \midrule
+        FY2016 & 1,318 & 1.8 & 1,318 \\
+        FY2017 & 3,481 & 4.8 & 4,799 \\
+        FY2018 & 1,895 & 2.6 & 6,694 \\
+        FY2019 & 643 & 0.9 & 7,337 \\
+        FY2020 & 2,316 & 3.2 & 9,653 \\
+        \rowcolor{CPFRed!8} FY2021 & 16,049 & 22.2 & 25,702 \\
+        \rowcolor{CPFRed!8} FY2022 & 12,991 & 18.0 & 38,693 \\
+        \rowcolor{CPFRed!8} FY2023 & 6,551 & 9.1 & 45,244 \\
+        \rowcolor{CPFRed!8} FY2024 & 27,031 & 37.4 & 72,275 \\
+        \midrule
+        Total & 72,275 & 100.0 & \\
+        \bottomrule
+      \end{tabularx}\par}
+  \vspace{0.15cm}
+  {\small The government raised a total of Rs.\,72,275 crore through 67 tranches of Sovereign Gold Bond (SGB) issuances, of which approximately 87\% was mobilised during FY2021--FY2024 (Rs.\,62,622 crore).\par}
+  \CPFSource{Source: \citet{RBI_SGB_Data}. FY2016 (2015--16) includes the first tranche, 2015-I, issued in November 2015.}
+\end{frame}
+
+% ============================================================
+\section{Fiscal cost of SGBs}
+% ============================================================
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 1: the three components
+% ------------------------------------------------------------
+\begin{frame}[t,label=fiscalcomponents]{Estimating the fiscal cost}
+  \framesubtitle{Decomposing it into three components}
+
+  The government's fiscal cost from issuing SGBs has three components: the net coupon outflow, the gold-price appreciation payable at redemption, and the capital-gains tax revenue forgone due to the tax exemption on SGB redemptions. As a percentage of principal per annum:
+
+  \vspace{-0.1cm}
+  \begin{align}
+    \text{Net coupon cost} &= C \times (1 - t_{\text{inc}}) \label{eq:coupon}\\
+    \text{Gold appreciation cost} &= g \label{eq:gold}\\
+    \text{Forgone capital-gains tax} &= t_{\text{cg}} \times g \label{eq:cgt}
+  \end{align}
+
+  \vspace{-0.1cm}
+  \begin{itemize}
+    \item (\ref*{eq:coupon}) The coupon is taxable income for investors, so the government recoups a fraction $t_{\text{inc}}$ through income tax.
+    \item (\ref*{eq:gold}) The annualised increase in the redemption liability, the core driver of SGB cost.
+    \item (\ref*{eq:cgt}) An opportunity cost: revenue not collected because SGB capital gains are exempt, relative to the same return earned on a taxable instrument.
+  \end{itemize}
+
+  \vfill
+  \CPFSource{$C$: coupon rate (2.50\%; 2.75\% for the first five tranches). $t_{\text{inc}}$: investor's marginal income-tax rate on coupon income (30\%). $g$: annualised rupee gold-price appreciation (CAGR of redemption price over issue price). $t_{\text{cg}}$: capital-gains tax rate forgone (12.5\%, the post-2024 long-term rate on listed securities).}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 2: net excess over the G-sec counterfactual
+% ------------------------------------------------------------
+\begin{frame}[t,label=fiscalexcess]{Net excess fiscal cost}
+  \framesubtitle{Comparing SGBs with conventional G-sec borrowing}
+
+  The full fiscal impact is the sum of the three components:
+  \begin{equation}
+    F = C(1 - t_{\text{inc}}) + g(1 + t_{\text{cg}}) \label{eq:full}
+  \end{equation}
+
+  \begin{itemize}
+    \item $F$ alone does not answer the relevant policy question: how much more did the government pay by choosing SGBs instead of borrowing through conventional G-secs?
+    \vspace{0.1cm}
+    \item To answer this, we subtract the counterfactual cost. Without SGBs, the government would have raised the same amount through standard market borrowing at the prevailing G-sec yield, $R$.
+    \vspace{0.1cm}
+    \item For the 8-year tenures relevant to the redeemed tranches (issued between 2015 and 2018), the weighted-average yield on comparable government securities was approximately 7\%.
+  \end{itemize}
+
+  \vspace{0.05cm}
+  The net excess fiscal cost is:
+  \begin{equation}
+    E = F - R = C(1 - t_{\text{inc}}) + g(1 + t_{\text{cg}}) - R \label{eq:excess}
+  \end{equation}
+
+  \vfill
+  \CPFSource{The weighted-average yield on 8-year government securities during the issuance period of the redeemed tranches (November 2015 to November 2018) ranged from approximately 6.5\% to 7.5\%; $R = 7\%$ is used as a conservative central estimate.}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 3: break-even analysis
+% ------------------------------------------------------------
+\begin{frame}[t,label=breakeven]{Break-even analysis}
+  \framesubtitle{The gold-price appreciation at which SGBs cost the same as G-secs}
+
+  Setting $E = 0$ in Equation~(\ref*{eq:excess}) and solving for $g$:
+  \begin{equation}
+    g^{*} = \frac{R - C(1 - t_{\text{inc}})}{1 + t_{\text{cg}}} \label{eq:breakeven}
+  \end{equation}
+
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.40\textwidth}
+      \CPFstep{Assumptions}\par
+      \vspace{0.05cm}
+      Coupon $C = 2.50\%$\\
+      Income-tax rate $t_{\text{inc}} = 0.30$\\
+      Capital-gains tax rate $t_{\text{cg}} = 0.125$\\
+      Counterfactual G-sec yield $R = 7.0\%$
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      $\begin{aligned}
+        g^{*} &= \frac{7.00 - 2.50 \times (1 - 0.30)}{1 + 0.125}
+               = \frac{7.00 - 1.75}{1.125}
+               = \frac{5.25}{1.125}\\[2pt]
+              &= 4.67\%
+      \end{aligned}$
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item If annual gold appreciation exceeds about 4.67\%, SGBs are more expensive than conventional government borrowing on a full fiscal-impact basis.
+      \mbox{\hyperlink{fiscalscenarios}{{\DisplaySans\scriptsize\color{CPFRed}[Scenarios $\rightarrow$\,C1]}}}
+    \vspace{0.1cm}
+    \item Excluding forgone capital-gains tax, the cash-cost break-even is higher: $g^{*}_{\text{cash}} = R - C(1 - t_{\text{inc}}) = 5.25\%$.
+      \mbox{\hyperlink{workedexample}{{\DisplaySans\scriptsize\color{CPFRed}[Worked example $\rightarrow$\,C2]}}}
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 3b: the break-even in real terms
+% ------------------------------------------------------------
+\begin{frame}[t,label=breakevenreal]{The break-even in real terms}
+  \framesubtitle{What the 4.67\% threshold asks of gold under a 4\% inflation target}
+
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item India's 4\% CPI target (band 2--6\%) was agreed in February 2015 and made statutory in 2016, so it was known when the scheme was designed.
+    \vspace{0.08cm}
+    \item Real break-even: $1.0467/1.04 - 1 \approx 0.6\%$ a year (cash break-even: about 1.2\%), against a real G-sec yield of $1.07/1.04 - 1 \approx 2.9\%$. SGBs were cheaper only if gold earned almost nothing above inflation for eight years.
+    \vspace{0.08cm}
+    \item If dollar gold only kept pace with US inflation (about 2\%) and the rupee depreciated by the 2-point inflation gap, the rupee gold price would still rise $(1.02 \times 1.02) - 1 \approx 4.0\%$ a year, 86\% of the break-even.
+    \vspace{0.08cm}
+    \item At the top of the band (6\%), inflation alone exceeds the break-even.
+    \vspace{0.08cm}
+    \item Even before the 2019 rally, issue prices rose about 5.1\% a year (Rs.\,2,684 to 3,196, Nov 2015 to June 2019); the 24 redeemed tranches realised 10.5--21.6\%.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 5: tranche-level table
+% ------------------------------------------------------------
+\begin{frame}[t,label=tranchetable]{Net excess fiscal cost of redeemed SGB tranches}
+  \framesubtitle{Over a 7\% G-sec counterfactual; prices in Rs./g, amounts in Rs.\ crore}
+
+  {\footnotesize\renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} R R R R R R@{}}
+    \toprule
+    Tranche & Issue price & Redemption price & Gold CAGR, $g$ (\%) & Full fiscal impact, $F$ (\%) & Amount raised & Net excess cost \\
+    \midrule
+    2015-I & 2,684 & 6,132 & 10.9 & 14.2 & 245.2 & 140.5 \\
+    2016-I & 2,600 & 6,271 & 11.6 & 15.0 & 746.2 & 478.3 \\
+    2016-II & 2,916 & 6,601 & 10.8 & 14.0 & 326.5 & 183.4 \\
+    2016--17 Series I & 3,119 & 6,938 & 10.5 & 13.7 & 921.0 & 497.3 \\
+    2016--17 Series II & 3,150 & 7,517 & 11.5 & 14.8 & 824.0 & 517.2 \\
+    2016--17 Series III & 3,007 & 7,788 & 12.6 & 16.0 & 1,081.9 & 775.6 \\
+    2016--17 Series IV & 2,943 & 8,624 & 14.4 & 17.9 & 653.6 & 571.6 \\
+    2017--18 Series I & 2,951 & 9,486 & 15.7 & 19.4 & 598.4 & 595.0 \\
+    \rowcolor{CPFRed!8} 2017--18 Series II & 2,830 & 9,924 & 17.0 & 20.9 & 665.0 & 737.0 \\
+    \rowcolor{CPFRed!8} 2017--18 Series III & 2,956 & 12,567 & 19.8 & 24.1 & 78.3 & 106.8 \\
+    \rowcolor{CPFRed!8} 2017--18 Series IV & 2,987 & 12,704 & 19.8 & 24.1 & 113.2 & 154.5 \\
+    \rowcolor{CPFRed!8} 2017--18 Series V & 2,971 & 11,992 & 19.1 & 23.2 & 51.7 & 67.0 \\
+    \bottomrule
+  \end{tabularx}\par}
+
+  \vfill
+  \CPFSource{Tranches 1--12 of 24; continued on the next slide. $F = 1.75\% + g(1 + t_{\text{cg}})$; 1.925\% for the first five tranches (2.75\% coupon). Net excess $= (F - 7\%) \times \text{principal} \times 8$. Shaded: net excess $>$ amount raised. Source: working paper, Table 3.}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 5b: tranche-level table (continued)
+% ------------------------------------------------------------
+\begin{frame}[t,label=tranchetabletwo]{Net excess fiscal cost of redeemed SGB tranches}
+  \framesubtitle{Over a 7\% G-sec counterfactual; prices in Rs./g, amounts in Rs.\ crore}
+
+  {\footnotesize\renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} R R R R R R@{}}
+    \toprule
+    Tranche & Issue price & Redemption price & Gold CAGR, $g$ (\%) & Full fiscal impact, $F$ (\%) & Amount raised & Net excess cost \\
+    \midrule
+    \rowcolor{CPFRed!8} 2017--18 Series VI & 2,945 & 12,066 & 19.3 & 23.4 & 45.2 & 59.4 \\
+    \rowcolor{CPFRed!8} 2017--18 Series VII & 2,934 & 12,350 & 19.7 & 23.9 & 51.4 & 69.4 \\
+    \rowcolor{CPFRed!8} 2017--18 Series VIII & 2,961 & 12,300 & 19.5 & 23.7 & 40.2 & 53.6 \\
+    \rowcolor{CPFRed!8} 2017--18 Series IX & 2,964 & 12,484 & 19.7 & 23.9 & 31.3 & 42.3 \\
+    \rowcolor{CPFRed!8} 2017--18 Series X & 2,961 & 12,820 & 20.1 & 24.4 & 31.8 & 44.2 \\
+    \rowcolor{CPFRed!8} 2017--18 Series XI & 2,952 & 12,801 & 20.1 & 24.4 & 24.1 & 33.5 \\
+    \rowcolor{CPFRed!8} 2017--18 Series XII & 2,890 & 13,245 & 21.0 & 25.3 & 32.1 & 47.1 \\
+    \rowcolor{CPFRed!8} 2017--18 Series XIII & 2,866 & 13,563 & 21.4 & 25.9 & 37.8 & 57.1 \\
+    \rowcolor{CPFRed!8} 2017--18 Series XIV & 2,881 & 13,486 & 21.3 & 25.7 & 94.3 & 141.1 \\
+    \rowcolor{CPFRed!8} 2018--19 Series I & 3,114 & 14,901 & 21.6 & 26.1 & 202.5 & 308.9 \\
+    \rowcolor{CPFRed!8} 2018--19 Series II & 3,146 & 14,425 & 21.0 & 25.3 & 98.2 & 144.1 \\
+    \rowcolor{CPFRed!8} 2018--19 Series III & 3,183 & 14,024 & 20.4 & 24.7 & 130.3 & 184.1 \\
+    \midrule
+    \textbf{Total (24 tranches)} & & & & & \textbf{7,124.2} & \textbf{6,009.1} \\
+    \bottomrule
+  \end{tabularx}\par}
+
+  \vfill
+  \CPFSource{Tranches 13--24 of 24. $F = 1.75\% + g(1 + t_{\text{cg}})$. Net excess $= (F - 7\%) \times \text{principal} \times 8$. Shaded: net excess $>$ amount raised. Source: working paper, Table 3.}
+\end{frame}
+
+% ------------------------------------------------------------
+% Fiscal cost, slide 4: tranche-level results
+% ------------------------------------------------------------
+\begin{frame}[t,label=tranchresults]{Tranche-level results}
+  \framesubtitle{The 24 redeemed tranches}
+
+  \begin{itemize}
+    \item The 24 redeemed tranches raised Rs.\,7,124 crore. The net excess cost over conventional G-secs was about Rs.\,6,009 crore over the eight-year tenure, roughly 84\% of the principal: for every Rs.\,100 borrowed, about Rs.\,84 more than standard market borrowing.
+    \vspace{0.08cm}
+    \item On an annualised basis, the excess averaged about 10.5 percentage points of principal per year.
+    \vspace{0.08cm}
+    \item Gold appreciation across these tranches ranged from 10.5\% a year (2016--17 Series I) to 21.6\% (2018--19 Series I). No tranche fell below the 4.67\% break-even.
+  \end{itemize}
+
+  \vspace{0.15cm}
+  \CPFstep{In perspective}\par
+  \vspace{0.05cm}
+  \begin{itemize}
+    \item The excess cost is small relative to the government's total annual interest bill (about Rs.\,10 lakh crore in FY2024).
+    \vspace{0.08cm}
+    \item The redeemed tranches are the early, smaller issues. The much larger FY2021--24 issues (about Rs.\,62,000 crore) mature later, at gold prices that could imply proportionally larger excess costs.
+    \vspace{0.08cm}
+    \item On the investor side, SGBs delivered an XIRR of 12--23\%, 2--4 percentage points above gold ETFs, reflecting the coupon and the tax exemption.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Prospective liability, slide 2: break-even gold price
+% ------------------------------------------------------------
+\begin{frame}[t,label=prospbreakeven]{Break-even gold price for the unredeemed cohort}
+  \framesubtitle{Where current gold prices stand relative to break-even}
+
+  Setting $E = 0$ in Equation~(\ref*{eq:excess}) and solving for the terminal gold price $P^{*}_{T}$, given issue price $P_{0} = 5{,}307$ and tenure $T = 8$ years:
+  \begin{equation}
+    P^{*}_{T} = P_{0} \times (1 + g^{*})^{T} = 5{,}307 \times (1.0467)^{8} \approx \text{Rs.}\,7{,}646 \text{ per gram} \label{eq:breakevenprice}
+  \end{equation}
+
+  \begin{itemize}
+    \item As of March 2026, the IBJA average price for 999-purity gold was Rs.\,15,386/g, about twice the break-even price.
+    \vspace{0.1cm}
+    \item For the cohort to break even, gold prices would need to fall by about half from current levels and stay there through redemption.
+    \vspace{0.1cm}
+    \item Since FY2020, gold has appreciated by roughly 14--15\% a year in rupee terms, driven by central-bank accumulation, household demand and the dollar-hedging motive.
+  \end{itemize}
+
+  \vfill
+  \CPFSource{IBJA monthly average price, March 2026. The break-even price uses the unit-weighted average issue price of the 43 unredeemed tranches, Rs.\,5,307/g, and $g^{*} = 4.67\%$ from Equation~(\ref*{eq:breakeven}).}
+\end{frame}
+
+% ------------------------------------------------------------
+% Prospective liability, slide 3: scenarios
+% ------------------------------------------------------------
+\begin{frame}[t,label=prospscenarios]{Scenario analysis}
+  \framesubtitle{Net excess fiscal cost of the unredeemed cohort at alternative gold prices at maturity}
+
+  {\small\renewcommand{\arraystretch}{1.0}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} R R R R R@{}}
+    \toprule
+    Gold price at maturity & Implied $g$ & Full fiscal impact (\% p.a.) & Net excess over 7\% (\% p.a.) & Total excess cost (Rs.\ cr.) & As \% of principal \\
+    \midrule
+    \rowcolor{CPFRed!8} Rs.\,7,646/g  & 4.67\%  & 7.00  & 0.00  & 0      & 0   \\
+    Rs.\,8,000/g  & 5.26\%  & 7.67  & 0.67  & 3,503  & 5   \\
+    Rs.\,10,000/g & 8.24\%  & 11.02 & 4.02  & 20,961 & 32  \\
+    Rs.\,13,000/g & 11.85\% & 15.08 & 8.08  & 42,121 & 65  \\
+    \rowcolor{CPFRed!8} Rs.\,15,386/g$^{\dagger}$ & 14.23\% & 17.76 & 10.76 & 56,081 & 86 \\
+    Rs.\,16,000/g & 14.79\% & 18.39 & 11.39 & 59,366 & 91  \\
+    Rs.\,20,000/g & 18.04\% & 22.04 & 15.04 & 78,404 & 120 \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{$^{\dagger}$IBJA monthly average, March 2026. Rs.\,65,150 crore notional (43 tranches); weighted-average issue price Rs.\,5,307/g; 8-year tenure. Source: working paper, Table 4.}
+
+  \vspace{0.15cm}
+  \begin{itemize}
+    \item At the March 2026 price, the implied excess cost is about Rs.\,56,081 crore, 86\% of the principal, even if prices stay at current levels.
+    \item At Rs.\,20,000/g, the excess rises to about Rs.\,78,404 crore, 120\% of the principal.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------
+% Prospective liability, slide 4: redeemed versus unredeemed cohorts
+% ------------------------------------------------------------
+\begin{frame}[t,label=cohortcompare]{Redeemed versus unredeemed SGB cohorts}
+  \framesubtitle{Key fiscal parameters}
+
+  {\small\renewcommand{\arraystretch}{1.02}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth} Y Y@{}}
+    \toprule
+    Parameter & Redeemed cohort (24 tranches) & Unredeemed cohort (43 tranches) \\
+    \midrule
+    Principal raised (Rs.\ crore) & 7,124.2 & 65,150.2 \\
+    Share of total issuance & 9.9\% & 90.1\% \\
+    Issue price range (Rs./g) & 2,600--3,183 & 3,119--6,263 \\
+    Issue window & Nov 2015 -- Nov 2018 & Jan 2019 -- Feb 2024 \\
+    Maturity window & FY2024--27 & FY2027--32 \\
+    Observed/projected $g$ (CAGR) & 10.5--21.6\% & 5.26--18.04\% (scenarios) \\
+    Break-even gold price (Rs./g) & 3,746--4,586 & 7,646 \\
+    Current price vs.\ break-even & -- & +101.2\% above break-even \\
+    Net excess cost (Rs.\ crore) & 6,009.1 & 3,503--78,404 (scenarios) \\
+    Net excess at current price (Rs.\ crore) & -- & 56,081 \\
+    Net excess as \% of principal & 84.3\% & 5.4--120.3\% (scenarios) \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{Current price: IBJA monthly average, March 2026 (Rs.\,15,386/g). Break-even price $=$ issue price $\times (1.0467)^{8}$, using the unit-weighted average issue price (Rs.\,5,307/g) for the unredeemed cohort. Unredeemed-cohort scenario ranges correspond to Rs.\,8,000--20,000/g on the previous slide. Source: RBI tranche data; working paper, Table 5.}
+\end{frame}
+
+% ============================================================
+\section{Market consequences and macro risks}
+% ============================================================
+
+% ------------------------------------------------------------
+% Market consequences, slide 1: SGB versus other forms of gold investment
+% ------------------------------------------------------------
+\begin{frame}[t,label=sgbcompare]{SGB versus other forms of gold investment}
+  \framesubtitle{Instrument features compared}
+
+  {\footnotesize\renewcommand{\arraystretch}{1.02}\setlength{\extrarowheight}{0pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth} Y Y Y Y@{}}
+    \toprule
+    Parameter & SGB & Physical gold & Gold ETFs/MF & Digital gold \\
+    \midrule
+    Storage & No physical storage; government-backed & Risk of theft; storage cost & Vaults; low risk & Vaults; low risk \\
+    \addlinespace[1pt]
+    Regulation & RBI (Govt.\ of India) & Largely unregulated & SEBI-regulated & Not fully regulated \\
+    \addlinespace[1pt]
+    Transaction costs & None (no making charges, GST or expense ratio) & Making charges (8--35\%); GST applicable & Expense ratio (up to $\sim$1\%) & GST (3\%) + commissions \\
+    \addlinespace[1pt]
+    Interest & Fixed 2.50\% p.a. & None & None & None \\
+    \addlinespace[1pt]
+    Capital gains at maturity & Exempt (primary subscriber, held to maturity)* & Taxable & Taxable & Taxable \\
+    \addlinespace[1pt]
+    Liquidity & Tradable on exchanges; redeemable via RBI & Sell to jeweller & Redeem via AMC & Instant liquidation \\
+    \bottomrule
+  \end{tabularx}}
+  \CPFSource{*Post-Budget 2026 rules. Earlier, all redemptions at maturity were tax-exempt regardless of acquisition mode. Source: working paper, Table 1.}
+
+\end{frame}
+
+% ------------------------------------------------------------
+% Market consequences, slide 1b: investor returns
+% ------------------------------------------------------------
+\begin{frame}[t,label=investorreturns]{Investor returns: SGB, gold ETF and Nifty 50}
+  \framesubtitle{Selected tranches}
+
+  {\small\renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\linewidth}{@{}Y R R R R R R@{}}
+    \toprule
+    Issue date & SGB abs.\ return & SGB XIRR & ETF abs.\ return & ETF XIRR & Nifty abs.\ return & Nifty XIRR \\
+    \midrule
+    30-Nov-15 & 128.5\% & 12.9\% & 129.0\% & 10.9\% & 155.4\% & 12.4\% \\
+    08-Feb-16 & 141.2\% & 13.6\% & 103.9\% & 9.3\%  & 194.9\% & 14.5\% \\
+    05-Aug-16 & 122.4\% & 12.6\% & 96.9\%  & 8.8\%  & 180.6\% & 13.8\% \\
+    17-Mar-17 & 193.0\% & 16.1\% & 181.0\% & 13.8\% & 154.9\% & 12.4\% \\
+    16-Oct-17 & 325.1\% & 21.4\% & 290.4\% & 18.6\% & 151.3\% & 12.2\% \\
+    04-Dec-17 & 333.0\% & 21.6\% & 301.8\% & 19.0\% & 158.6\% & 12.6\% \\
+    01-Jan-18 & 368.1\% & 22.8\% & 315.5\% & 19.5\% & 152.3\% & 12.3\% \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{XIRR accounts for the semi-annual coupon payments on SGBs. The first five tranches carried a coupon of 2.75\% p.a.; later tranches 2.50\% p.a. Source: RBI, NSE India, GOLDBEES ETF NAV; working paper, Table 6.}
+\end{frame}
+
+% ------------------------------------------------------------
+% Market consequences, slide 2: SGB issuance, gold ETF AUM and gold imports
+% ------------------------------------------------------------
+\begin{frame}[t,label=etfimports]{SGB issuance, gold ETF AUM and gold imports}
+  \framesubtitle{FY2012 to FY2025, Rs.\ crore}
+
+  {\scriptsize\renewcommand{\arraystretch}{0.88}\setlength{\aboverulesep}{1pt}\setlength{\belowrulesep}{1pt}
+  \begin{tabularx}{\linewidth}{@{}Y R R R R@{}}
+    \toprule
+    FY & SGB raised & Gold ETF AUM & Gold imports & Change in imports (\%) \\
+    \midrule
+    2012 & --     & 9,516  & 2,69,901 & --       \\
+    2013 & --     & 11,867 & 2,92,153 & $+8.2$   \\
+    2014 & --     & 9,100  & 1,66,243 & $-43.1$  \\
+    2015 & --     & 6,997  & 2,09,927 & $+26.3$  \\
+    \rowcolor{CPFRed!8} 2016 & 1,318  & 6,335  & 2,07,880 & $-1.0$   \\
+    \rowcolor{CPFRed!8} 2017 & 3,481  & 5,643  & 1,84,439 & $-11.3$  \\
+    \rowcolor{CPFRed!8} 2018 & 1,895  & 4,860  & 2,17,072 & $+17.7$  \\
+    \rowcolor{CPFRed!8} 2019 & 643    & 4,612  & 2,29,537 & $+5.7$   \\
+    \rowcolor{CPFRed!8} 2020 & 2,316  & 6,743  & 1,99,250 & $-13.2$  \\
+    \rowcolor{CPFRed!8} 2021 & 16,049 & 14,162 & 2,54,288 & $+27.6$  \\
+    \rowcolor{CPFRed!8} 2022 & 12,991 & 18,595 & 3,44,093 & $+35.3$  \\
+    \rowcolor{CPFRed!8} 2023 & 6,551  & 21,837 & 2,80,479 & $-18.5$  \\
+    \rowcolor{CPFRed!8} 2024 & 27,031 & 28,399 & 3,77,249 & $+34.5$  \\
+    2025 & --     & 52,714 & 4,89,750 & $+29.8$  \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{Source: RBI (SGB issuance), AMFI (gold ETF AUM, end of fiscal year), Ministry of Commerce (gold imports); Table 7. Shaded: years of SGB issuance.}
+
+  \vspace{0.05cm}
+  \begin{itemize}
+    \item There is no conclusive evidence of causation, or of crowding out, in the gold market.
+    \item Even if crowding out occurred, SGB issuance of about Rs.\,8,000 crore a year on average was under 4\% of average annual gold imports.
+  \end{itemize}
+\end{frame}
+
+
+% ------------------------------------------------------------
+% Macro risks, slide 1: risk transfer
+% ------------------------------------------------------------
+\begin{frame}[t,label=risktransfer]{The risk transfer}
+  \framesubtitle{Who bears the gold-price risk}
+
+  \CPFstep{Without SGBs}\par
+  \vspace{0.05cm}
+  {\small A household holding gold as savings buys physical gold, which is imported. The household bears the gold-price risk, and the economy bears the current-account cost.\par}
+
+  \vspace{0.08cm}
+  \CPFstep{With SGBs}\par
+  \vspace{0.05cm}
+  \begin{itemize}
+    \item Revenue of the government is in rupees, while SGB liabilities are indexed to an international price. The exposure or risk transfer has moved from households to the bond issuer.
+    \item No hedge, offsetting asset, derivative or reserve fund is held against this exposure to the gold-price risk.
+    \item When a conventional G-sec matures, the redemption amount is known at issuance. When an SGB matures, it depends on the gold price on that date.
+    \item The Gold Reserve Fund was meant to bear the gold-price risk. Transfers stayed small while the scheme was issuing (Rs.\,68--3,553 crore a year, FY2016--17 to FY2023--24), jumped to Rs.\,28,606 crore in FY2024--25, the first year without issuance, and fell to a budgeted Rs.\,697 crore for FY2025--26 (\citeauthor{NDG2018_19}, \citeyear{NDG2018_19}--\citeyear{NDG2025_26}).\nocite{NDG2020_21,NDG2023_24,NDG2024_25} \hl{Money was set aside only after the scheme closed.}
+    \item The bulk of issuance, about Rs.\,62,000 crore in FY2021--24, begins maturing from FY2029. At current gold prices, these redemptions would be larger than any the exchequer has faced from the scheme so far.
+  \end{itemize}
+\end{frame}
+
+% ============================================================
+\section{Policy adjustments and lessons}
+% ============================================================
+
+% ------------------------------------------------------------
+% Policy, slide 1: the reassessment
+% ------------------------------------------------------------
+\begin{frame}[t,label=reassessment]{The government's reassessment}
+  \framesubtitle{Changes to the scheme and to gold import policy}
+
+  \begin{itemize}
+    \item The last SGB tranche was issued in February 2024 (SGB 2023--24 Series IV). In February 2025, the government confirmed that no new SGBs would be issued \citep{Outlook2025}.
+      \mbox{\hyperlink{sgbtimeline}{{\DisplaySans\scriptsize\color{CPFRed}[Timeline $\rightarrow$\,G1]}}}
+    \vspace{0.05cm}
+    \item The Union Budget 2026--27 limited the capital-gains exemption to bonds bought at original issue and held to maturity; secondary-market purchases and premature redemptions became taxable.
+    \vspace{0.05cm}
+    \item In May 2026, the gold import duty was raised from 6\% to 15\% (10\% basic customs duty plus 5\% AIDC), after a cut from 15\% to 6\% in July 2024 \citep{BT2026duty}.
+    \vspace{0.05cm}
+    \item Customs duty: raised from 4\% (2012) to 10\% (2013) and 15\% (July 2022). Imports stayed large and volatile, between Rs.\,1,84,000 and Rs.\,3,44,000 crore a year.
+    \vspace{0.05cm}
+    \item SGBs: about Rs.\,72,000 crore raised over nine years, under 4\% of average annual gold imports. Imports reached a record Rs.\,3,77,249 crore in FY2024.
+  \end{itemize}
+
+  \vfill
+  \CPFCallout{When the state is issuer, regulator and tax authority at once}{No market tests its pricing. The result so far: Rs.\,6,009 crore paid to bondholders above the G-sec cost, and about Rs.\,56,081 crore still to come at current gold prices.}
+\end{frame}
+
+% ============================================================
+\CPFclosingframe
+
+\CPFreferencesframe
+
+
+
+% ============================================================
+%  APPENDIX (backup slides)
+%  Section pages are switched off so no "SECTION n" divider
+%  appears; the footer still reads "Appendix".
+% ============================================================
+\appendix
+\CPFsectionpagesfalse
+\section{Appendix}
+
+% ------------------------------------------------------------
+% A1: value of the household gold stock
+% ------------------------------------------------------------
+\begin{frame}[t,label=goldstockcalc]{A1. Value of India's household gold stock}
+  \framesubtitle{Calculation behind the US\$3.8 trillion figure}
+
+  \vspace{0.2cm}
+  \CPFstep{Assumptions}\par
+  \vspace{0.05cm}
+  {\small
+  Stock $Q = 25{,}000$ tonnes \citep{SaneSingh2025}\\
+  Gold price $P = $ \INR 13,000 per gram (IBJA 999, approx.)\\
+  Exchange rate $S = $ \INR 85 per US\$\par}
+
+  \vspace{0.25cm}
+  \CPFstep{Calculation}\par
+  \vspace{0.05cm}
+  {\small
+  $Q = 25{,}000 \times 10^{6}\ \text{g} = 2.5 \times 10^{10}\ \text{g}$\par
+  \vspace{0.15cm}
+  $V_{\text{INR}} = Q \cdot P = 2.5 \times 10^{10} \times 13{,}000 = \text{Rs.}\, 3.25 \times 10^{14}$\par
+  \vspace{0.15cm}
+  $V_{\text{USD}} = V_{\text{INR}} / S = 3.25 \times 10^{14} / 85 \approx \text{US}\$\,3.8 \times 10^{12}$\par}
+
+  \vfill
+  \hyperlink{goldmacro}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+  \vspace{0.35cm}
+\end{frame}
+
+% ------------------------------------------------------------
+% A2: annual gold imports
+% ------------------------------------------------------------
+\begin{frame}[t,label=goldimportsdata]{A2. India's gold imports, FY2007--08 to FY2025--26}
+  \framesubtitle{Annual value of gold imports, US\$ billion}
+
+  \vspace{0.1cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      {\small\renewcommand{\arraystretch}{1.0}
+      \begin{tabularx}{\linewidth}{Y R R}
+        \toprule
+        Fiscal year & US\$ bn & YoY (\%) \\
+        \midrule
+        2007--08 & 16.7 & -- \\
+        2008--09 & 20.7 & $+$24.0 \\
+        2009--10 & 28.6 & $+$38.2 \\
+        2010--11 & 40.5 & $+$41.6 \\
+        2011--12 & 56.2 & $+$38.8 \\
+        2012--13 & 53.8 & $-$4.3 \\
+        2013--14 & 28.7 & $-$46.7 \\
+        2014--15 & 34.4 & $+$19.9 \\
+        2015--16 & 31.8 & $-$7.7 \\
+        2016--17 & 27.5 & $-$13.4 \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      {\small\renewcommand{\arraystretch}{1.0}
+      \begin{tabularx}{\linewidth}{Y R R}
+        \toprule
+        Fiscal year & US\$ bn & YoY (\%) \\
+        \midrule
+        2017--18 & 33.7 & $+$22.3 \\
+        2018--19 & 32.9 & $-$2.2 \\
+        2019--20 & 28.2 & $-$14.2 \\
+        2020--21 & 34.6 & $+$22.6 \\
+        2021--22 & 46.2 & $+$33.4 \\
+        2022--23 & 35.0 & $-$24.1 \\
+        2023--24 & 42.6 & $+$21.5 \\
+        2024--25 & 58.0 & $+$36.3 \\
+        2025--26\textsuperscript{P} & 72.0 & $+$24.1 \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+  \end{columns}
+
+  \CPFSource{Source: DGCI\&S data as reported in parliamentary replies \citep{LS2012gold,BT2015gold,LS2025gold}; FY2025--26 from Commerce Ministry data \citep{PTI2026gold}. \textsuperscript{P}\,Provisional. FY2007--08 to FY2013--14 are values as reported at the time; later years are revised figures.}
+
+  \vfill
+  \hyperlink{goldmacro}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+  \vspace{0.15cm}
+\end{frame}
+
+% ------------------------------------------------------------
+% A3: chronology of gold import controls
+% ------------------------------------------------------------
+\begin{frame}[t,label=dutychronology]{A3. Chronology of gold import controls}
+  \framesubtitle{Border measures before, during and after the SGB scheme}
+
+  {\small
+  \begin{tabularx}{\linewidth}{@{}p{0.12\linewidth} p{0.26\linewidth} Y@{}}
+    \toprule
+    Date & Measure & Detail \\
+    \midrule
+    2012     & Customs duty 4\%               & Starting point of the tightening cycle \\
+    2013     & Duty raised to 10\%; 20:80 rule & 20\% of each import to be re-exported as value-added products \\
+    Nov 2014 & 20:80 rule withdrawn            & Import curbs eased; imports recover in FY2015 \\
+    Nov 2015 & SGB scheme launched             & First tranche at Rs.\,2,684/g; coupon 2.75\% \\
+    2019     & Duty raised to 12.5\%           & \\
+    Jul 2022 & Duty raised to 15\%             & Peak of the high-duty decade \\
+    Jul 2024 & Duty cut to 6\%                 & Aimed at curbing smuggling; lowest level in over a decade \\
+    May 2026 & Duty raised to 15\%            & 10\% basic duty + 5\% AIDC; to curb imports and support the rupee \\
+    \bottomrule
+  \end{tabularx}}
+  \CPFSource{Sources: working paper, Section 1 and footnote 3; \citet{WGC2024_gold_import_duty_india}; \citet{PIB2015}; \citet{BT2026duty}.}
+
+  \vfill
+  \hyperlink{env2013}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+\end{frame}
+
+% ------------------------------------------------------------
+% A4: note on data sources
+% ------------------------------------------------------------
+\begin{frame}[t,label=datasources]{A4. Note on data sources}
+  \framesubtitle{Data used throughout the paper and this presentation}
+
+  \vspace{0.2cm}
+  {\small\renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\linewidth}{@{}p{0.27\linewidth} Y@{}}
+    \toprule
+    Variable & Source \\
+    \midrule
+    Gold prices & IBJA 999-purity prices, as published by the RBI for SGB issuance and redemption \citep{RBI_SGB_Data} \\
+    Gold imports & \citet{MoC_GoldImports} \\
+    Gold ETF AUM & \citet{AMFI2025} \\
+    SGB issuance and redemption & RBI notifications \citep{RBI_SGB_Data} \\
+    Fiscal cost estimates & Authors' calculations; the methodology is fully specified in Section~3 of the working paper to enable replication \\
+    \bottomrule
+  \end{tabularx}}
+
+  \vfill
+  \hyperlink{goldmacro}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+  \vspace{0.35cm}
+\end{frame}
+
+% ------------------------------------------------------------
+% C1: fiscal cost under alternative gold-return scenarios
+% ------------------------------------------------------------
+\begin{frame}[t,label=fiscalscenarios]{C1. Fiscal cost under alternative gold returns}
+  \framesubtitle{Annualised fiscal cost of SGBs, \% of principal per year}
+
+  {\small\renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\linewidth}{@{}p{0.07\linewidth} R R R R R@{}}
+    \toprule
+    $g$ (\%) & Direct cash cost & Full fiscal impact & Net excess (cash) & Net excess ($t_{\text{cg}} = 12.5\%$) & Net excess ($t_{\text{cg}} = 30\%$) \\
+    \midrule
+    0  & 1.75  & 1.75  & $-5.25$  & $-5.25$  & $-5.25$  \\
+    5  & 6.75  & 7.38  & $-0.25$  & $+0.38$  & $+1.25$  \\
+    10 & 11.75 & 13.00 & $+4.75$  & $+6.00$  & $+7.75$  \\
+    15 & 16.75 & 18.63 & $+9.75$  & $+11.63$ & $+14.25$ \\
+    20 & 21.75 & 24.25 & $+14.75$ & $+17.25$ & $+20.75$ \\
+    30 & 31.75 & 35.50 & $+24.75$ & $+28.50$ & $+33.75$ \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{Direct cash cost $= 1.75\% + g$. Full fiscal impact $= 1.75\% + g(1 + t_{\text{cg}})$. Net excess cost $=$ full fiscal impact $- 7\%$. Assumes $C = 2.50\%$ and $t_{\text{inc}} = 30\%$. Source: working paper, Table 2.}
+
+  \vfill
+  \hyperlink{breakeven}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+\end{frame}
+
+% ------------------------------------------------------------
+% C2: worked example, 2015-I tranche
+% ------------------------------------------------------------
+\begin{frame}[t,label=workedexample]{C2. Worked example: the 2015-I tranche}
+  \framesubtitle{The first SGB tranche, step by step}
+
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.40\textwidth}
+      \CPFstep{Parameters}\par
+      \vspace{0.05cm}
+      {\small
+      Issued: 30 November 2015 (FY2016) at Rs.\,2,684/g\\
+      Redeemed: 30 November 2023 at Rs.\,6,132/g\\
+      Subscribed: 9,13,571 grams\\
+      Amount raised: Rs.\,245.20 crore\\
+      Coupon: 2.75\% (first five tranches)\\
+      Tenure: 8 years\par}
+      \vspace{0.3cm}
+      \CPFstep{Result}\par
+      \vspace{0.05cm}
+      {\small The government paid about Rs.\,140 crore more over eight years than on a conventional 8-year G-sec at 7\%, about 57\% of the principal raised.\par}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \CPFstep{Step 1: gold appreciation (CAGR)}\par
+      {\small $g = \left(\dfrac{6{,}132}{2{,}684}\right)^{1/8} - 1 = (2.2847)^{0.125} - 1 = 10.88\%$\par}
+      \vspace{0.15cm}
+      \CPFstep{Step 2: annualised cost components}\par
+      {\small
+      Net coupon cost: $2.75\% \times (1 - 0.30) = 1.925\%$\\
+      Gold appreciation cost: $g = 10.88\%$\\
+      Forgone CGT: $12.5\% \times 10.88\% = 1.36\%$\\
+      Full fiscal impact: $1.925 + 10.88 + 1.36 = 14.16\%$\par}
+      \vspace{0.15cm}
+      \CPFstep{Step 3: net excess over the counterfactual}\par
+      {\small $E = 14.16\% - 7.00\% = 7.16\%$ per annum\par}
+      \vspace{0.15cm}
+      \CPFstep{Step 4: total excess cost over 8 years}\par
+      {\small Rs.\,$245.20 \times \dfrac{7.16}{100} \times 8 = $ Rs.\,140.5 crore\par}
+    \end{column}
+  \end{columns}
+
+  \vfill
+  \hyperlink{breakeven}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+\end{frame}
+
+% ------------------------------------------------------------
+% F1: internal debt of the union government
+% ------------------------------------------------------------
+\begin{frame}[t,label=internaldebt]{F1. Internal debt of the Union Government}
+  \framesubtitle{Composition and trend, 2019--24 (Rs.\ crore)}
+
+  {\small\renewcommand{\arraystretch}{1.1}
+  \begin{tabularx}{\linewidth}{@{}Y R R R R R R@{}}
+    \toprule
+    Period & Market loans & Treasury bills & Issued securities & Compensation and other bonds & Others$^{\dagger}$ & Total internal debt \\
+    \midrule
+    2019--20 & 59,86,127    & 6,13,321  & 12,73,757 & 53,226 & 94,059   & 80,20,490    \\
+    2020--21 & 71,35,144    & 8,96,526  & 17,50,819 & 72,906 & 54,148   & 99,09,543    \\
+    2021--22 & 80,26,725    & 9,73,964  & 23,07,666 & 85,643 & 68,345   & 1,14,62,343  \\
+    2022--23 & 91,25,233    & 10,37,297 & 26,90,149 & 80,815 & 1,40,238 & 1,30,73,732  \\
+    2023--24 & 1,02,12,883  & 11,39,179 & 31,43,909 & 64,823 & 1,37,383 & 1,46,98,177  \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{$^{\dagger}$Others includes the Gold Monetisation Scheme, Sovereign Gold Bonds and other residual items. Source: Statement 14, Union Government Finance Accounts; CAG Report No.~16 of 2025 \citep{cag2025}; working paper, Table A.1.}
+
+  \vspace{0.2cm}
+  {\small SGBs and the Gold Monetisation Scheme are not separately disclosed; their combined outstanding under ``Others'' grew from Rs.\,94,059 crore in 2019--20 to Rs.\,1,37,383 crore in 2023--24, a 46\% increase.\par}
+
+  \vfill
+  \hyperlink{risktransfer}{{\DisplaySans\scriptsize\color{CPFRed}$\leftarrow$\,Back to slide}}
+\end{frame}
+
+% ------------------------------------------------------------
+% G1: timeline of SGB policy events
+% ------------------------------------------------------------
+\begin{frame}[t,label=sgbtimeline]{G1. Timeline of SGB policy events, 2015--2026}
+  \framesubtitle{From launch to discontinuation}
+
+  {\scriptsize\renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}p{0.1\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} Y@{}}
+    \toprule
+    Date & Event & Detail \\
+    \midrule
+    Nov 2015 & SGB scheme launched & Launched on 5 November 2015; first tranche (2015-I) issued on 30 November 2015 (FY2016) at Rs.\,2,684/g under the Government Securities Act, 2006; coupon 2.75\% p.a. \\
+    Feb 2018 & NITI Aayog report on India's gold market & Noted that SGBs lacked physical gold backing or price-risk hedging and recommended exploring corrective options \citep{nitiaayog2018}. \\
+    2019--23 & Continued issuance; gold rally begins & Rupee gold prices rose from about Rs.\,3,200/g (FY2019) to Rs.\,5,600/g (FY2023), above the 4.67\% break-even, with issuance continuing without a hedge or sinking fund. \\
+    Feb 2024 & Last SGB tranche issued & SGB 2023--24 Series IV priced at Rs.\,6,263/g, raising about Rs.\,8,000 crore. \\
+    Jul 2024 & Import duty cut: 15\% to 6\% & Union Budget 2024--25 cut the customs duty on gold, making physical gold more competitive relative to SGBs. \\
+    Feb 2025 & Discontinuation confirmed & No new SGBs to be issued; the DEA Secretary described the scheme as ``a fairly high-cost borrowing'' \citep{Outlook2025}. \\
+    Budget 2026 & Capital-gains exemption narrowed & Exemption limited to primary subscribers holding to maturity. \\
+    Mar 2026 & SEBI Master Circular & From 1 April 2026, gold ETFs may invest up to 50\% of NAV in gold-related instruments; GDS and GMS capped at 20\% of NAV \citep{sebi2026}. \\
+    May 2026 & Import duty raised: 6\% to 15\% & On 13 May 2026 the customs duty on gold was raised back to 15\%, reversing the July 2024 cut \citep{BT2026duty}. \\
+    \bottomrule
+  \end{tabularx}\par}
+  \CPFSource{Source: working paper, Table B.1. \mbox{\hyperlink{reassessment}{\textup{\DisplaySans\color{CPFRed}$\leftarrow$\,Back to slide}}}}
+\end{frame}
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,53 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: sovereign-gold-bonds.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+Warning--entry type for "WGC2024_gold_import_duty_india" isn't style-file defined
+--line 465 of file references.bib
+Warning--empty year in MoC_GoldImports
+Warning--empty year in RBI_SGB_Data
+You've used 28 entries,
+            2773 wiz_defined-function locations,
+            776 strings with 10916 characters,
+and the built_in function-call counts, 9429 in all, are:
+= -- 880
+> -- 364
+< -- 28
++ -- 136
+- -- 108
+* -- 571
+:= -- 1502
+add.period$ -- 103
+call.type$ -- 28
+change.case$ -- 124
+chr.to.int$ -- 28
+cite$ -- 58
+duplicate$ -- 466
+empty$ -- 883
+format.name$ -- 144
+if$ -- 1973
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 9
+newline$ -- 167
+num.names$ -- 112
+pop$ -- 271
+preamble$ -- 1
+purify$ -- 92
+quote$ -- 0
+skip$ -- 349
+stack$ -- 0
+substring$ -- 197
+swap$ -- 32
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 308
+warning$ -- 2
+while$ -- 96
+width$ -- 0
+write$ -- 393
+(There were 3 warnings)

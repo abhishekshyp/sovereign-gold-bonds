@@ -1,0 +1,204 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aizenman et~al.(2016)Aizenman, Jinjarak, and Park]{Aizenman2016}
+Joshua Aizenman, Yothin Jinjarak, and Donghyun Park.
+\newblock Fundamentals and sovereign risk of emerging markets.
+\newblock \emph{Pacific Economic Review}, 21\penalty0 (2):\penalty0 151--177,
+  2016.
+
+\bibitem[{Association of Mutual Funds in India}(2025)]{AMFI2025}
+{Association of Mutual Funds in India}.
+\newblock Annual mutual fund report, {FY}~2025.
+\newblock Technical report, AMFI, 2025.
+\newblock Gold ETF AUM and flow data.
+
+\bibitem[Badarinza et~al.(2017)Badarinza, Balasubramaniam, and
+  Ramadorai]{Badarinza2017}
+Cristian Badarinza, Vimal Balasubramaniam, and Tarun Ramadorai.
+\newblock The indian household finance landscape.
+\newblock \emph{India Policy Forum}, 13:\penalty0 1--54, 2017.
+
+\bibitem[{Bank for International Settlements}(2013)]{BIS2013}
+{Bank for International Settlements}.
+\newblock Intervention in foreign exchange markets: The {Indian} experience.
+\newblock BIS Papers~73, Bank for International Settlements, 2013.
+
+\bibitem[Borensztein and Mauro(2004)]{Borensztein2004}
+Eduardo Borensztein and Paolo Mauro.
+\newblock The case for {GDP}-indexed bonds.
+\newblock \emph{Economic Policy}, 19\penalty0 (38):\penalty0 166--216, 2004.
+
+\bibitem[{Comptroller and Auditor General of India}(2025)]{cag2025}
+{Comptroller and Auditor General of India}.
+\newblock Report on union government accounts 2023--24.
+\newblock Technical Report Report No.~16 of 2025, Comptroller and Auditor
+  General of India, New Delhi, 2025.
+\newblock Available at:
+  \url{https://cag.gov.in/webroot/uploads/download_audit_report/2025/Report-No.-16-of-2025-,-Union-Government(new)Digitally-Signed-0689caffc65bad5.68844459.pdf}.
+
+\bibitem[{EPW Research Foundation}(2005)]{EPW2005}
+{EPW Research Foundation}.
+\newblock Burden of gold imports.
+\newblock \emph{Economic and Political Weekly}, 40\penalty0 (25):\penalty0
+  2466--2472, 2005.
+\newblock ISSN 00129976, 23498846.
+\newblock URL \url{http://www.jstor.org/stable/4416767}.
+
+\bibitem[Hilscher and Nosbusch(2010)]{Hilscher2010}
+Jens Hilscher and Yves Nosbusch.
+\newblock Determinants of sovereign risk: Macroeconomic fundamentals and the
+  pricing of sovereign debt.
+\newblock \emph{Review of Finance}, 14\penalty0 (2):\penalty0 235--262, 2010.
+
+\bibitem[{Joint Parliamentary Committee}(2003)]{JPC2003}
+{Joint Parliamentary Committee}.
+\newblock Report of the {Joint Parliamentary Committee} on the {UTI} crisis.
+\newblock Technical report, Parliament of India, 2003.
+
+\bibitem[{Ministry of Commerce, Government of India}()]{MoC_GoldImports}
+{Ministry of Commerce, Government of India}.
+\newblock Gold import statistics.
+\newblock Various years.
+\newblock Accessed via CMIE and Ministry of Commerce trade data portal.
+  Available at: \url{https://www.commerce.gov.in/trade-statistics/}.
+
+\bibitem[{Ministry of Finance, Government of India}(2018)]{NDG2018_19}
+{Ministry of Finance, Government of India}.
+\newblock Notes on demands for grants 2018--2019, demand no.~29, department of
+  economic affairs, 2018.
+\newblock Available at:
+  \url{https://www.indiabudget.gov.in/budget2018-2019/ub2018-19/eb/sbe29.pdf}.
+
+\bibitem[{Ministry of Finance, Government of India}(2020)]{NDG2020_21}
+{Ministry of Finance, Government of India}.
+\newblock Notes on demands for grants 2020--2021, demand no.~27, department of
+  economic affairs, 2020.
+\newblock Available at:
+  \url{https://www.indiabudget.gov.in/budget2020-21/doc/eb/sbe27.pdf}.
+
+\bibitem[{Ministry of Finance, Government of India}(2023)]{NDG2023_24}
+{Ministry of Finance, Government of India}.
+\newblock Notes on demands for grants 2023--2024, demand no.~30, department of
+  economic affairs, 2023.
+\newblock Available at:
+  \url{https://www.indiabudget.gov.in/budget2023-24/doc/eb/sbe30.pdf}.
+
+\bibitem[{Ministry of Finance, Government of India}(2024)]{NDG2024_25}
+{Ministry of Finance, Government of India}.
+\newblock Notes on demands for grants 2024--2025, demand no.~30, department of
+  economic affairs, 2024.
+\newblock Available at:
+  \url{https://www.indiabudget.gov.in/budget2024-25(I)/doc/eb/sbe30.pdf}.
+
+\bibitem[{Ministry of Finance, Government of India}(2025)]{NDG2025_26}
+{Ministry of Finance, Government of India}.
+\newblock Notes on demands for grants 2025--2026, demand no.~30, department of
+  economic affairs, 2025.
+\newblock Available at:
+  \url{https://www.indiabudget.gov.in/budget2025-26/doc/eb/sbe30.pdf}.
+
+\bibitem[{NITI Aayog, Committee to Transform India's Gold
+  Market}(2018)]{nitiaayog2018}
+{NITI Aayog, Committee to Transform India's Gold Market}.
+\newblock Report of the committee to transform {India's Gold Market}.
+\newblock Technical report, NITI Aayog, Government of India, New Delhi,
+  February 2018.
+\newblock Available at:
+  \url{https://www.niti.gov.in/sites/default/files/2019-06/Report_GoldMarket.pdf}.
+
+\bibitem[{Outlook Business}(2025)]{Outlook2025}
+{Outlook Business}.
+\newblock Govt likely to discontinue {Sovereign Gold Bond} schemes, says
+  {Finance Ministry}.
+\newblock \emph{Outlook Business}, February 2025.
+\newblock Available at:
+  \url{https://www.outlookbusiness.com/economy-and-policy/govt-likely-to-discontinue-sovereign-gold-bond-schemes-confirms-finance-ministry}.
+
+\bibitem[Prasad and Sinha(2014)]{Prasad2014}
+H.~A.~C. Prasad and Anupam Sinha.
+\newblock Current account deficit and {India}'s craving for gold: A {Gandhian}
+  perspective.
+\newblock \emph{Journal of International Economics (Institute of Public
+  Enterprise, Hyderabad)}, 5\penalty0 (1):\penalty0 55--76, 2014.
+
+\bibitem[{Press Information Bureau, Government of India}(2015)]{PIB2015}
+{Press Information Bureau, Government of India}.
+\newblock {Introduction of Sovereign Gold Bonds Scheme}.
+\newblock Press Release, September 2015.
+\newblock Available at:
+  \url{https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=126752&reg=3&lang=2}.
+
+\bibitem[{Press Information Bureau, Government of India}(2018)]{PIB2018}
+{Press Information Bureau, Government of India}.
+\newblock Gold monetisation programme to reduce reliance on gold imports by
+  encouraging households to monetize their gold.
+\newblock Lok Sabha Unstarred Question, 2018.
+\newblock Available at:
+  \url{https://pib.gov.in/newsite/PrintRelease.aspx?relid=178484}.
+
+\bibitem[Reddy(2002)]{Reddy2002}
+Y.~V. Reddy.
+\newblock Gold in the {Indian} economic system.
+\newblock Speech, Reserve Bank of India, 2002.
+\newblock Available at:
+  \url{https://www.rbi.org.in/scripts/BS_SpeechesView.aspx}.
+
+\bibitem[{Reserve Bank of India}()]{RBI_SGB_Data}
+{Reserve Bank of India}.
+\newblock Sovereign gold bond: Issuance and redemption data.
+\newblock RBI Notifications and Press Releases, various years (2015--2025).
+\newblock Available at:
+  \url{https://m.rbi.org.in/scripts/BS_SwarnaBharat.aspx}.
+
+\bibitem[Sane and Singh(2025)]{SaneSingh2025}
+Renuka Sane and Manish~Kumar Singh.
+\newblock Does financial and macro policy explain household investment in gold?
+\newblock \emph{SSRN Electronic Journal}, June 2025.
+\newblock \doi{10.2139/ssrn.5162071}.
+\newblock URL \url{https://ssrn.com/abstract=5162071}.
+\newblock Available at SSRN.
+
+\bibitem[{Securities and Exchange Board of India}(2024)]{SEBI2024_FO_Losses}
+{Securities and Exchange Board of India}.
+\newblock Updated sebi study reveals 93\% of individual traders incurred losses
+  in equity f\&o between fy22 and fy24; aggregate losses exceed ₹1.8 lakh
+  crores over three years, 2024.
+\newblock URL
+  \url{https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html}.
+\newblock Press Release No. 37/2024.
+
+\bibitem[{Securities and Exchange Board of India}(2026)]{sebi2026}
+{Securities and Exchange Board of India}.
+\newblock Master circular for mutual funds.
+\newblock Technical report, Securities and Exchange Board of India, March 2026.
+\newblock Available at SEBI website: \url{https://www.sebi.gov.in}.
+
+\bibitem[{ThePrint}(2025)]{ThePrint2025}
+{ThePrint}.
+\newblock How govt bet on gold bonds, got hit by 930\% spike in liabilities \&
+  is now furiously backtracking.
+\newblock \emph{ThePrint}, March 2025.
+\newblock Available at:
+  \url{https://theprint.in/economy/how-govt-bet-on-gold-bonds-got-hit-by-930-spike-in-liabilities-is-now-furiously-backtracking/2523015/}.
+
+\bibitem[{World Gold Council}(2024)]{WGC2024_gold_import_duty_india}
+{World Gold Council}.
+\newblock Indian gold import duties reduced to the lowest level in over a
+  decade, July 2024.
+\newblock URL
+  \url{https://www.gold.org/goldhub/gold-focus/2024/07/indian-gold-import-duties-reduced-lowest-level-over-decade}.
+\newblock Accessed: 2026-03-27.
+
+\bibitem[{World Gold Council}(2026)]{WGC2026_import_tightening}
+{World Gold Council}.
+\newblock India gold market update: Import tightening.
+\newblock Goldhub, May 2026.
+\newblock Available at:
+  \url{https://www.gold.org/goldhub/gold-focus/2026/05/india-gold-market-update-import-tightening}.
+
+\end{thebibliography}

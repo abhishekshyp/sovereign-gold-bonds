@@ -1,0 +1,6 @@
+\beamer@sectionintoc {1}{Introduction}{3}{0}{1}
+\beamer@sectionintoc {2}{Policy architecture}{8}{0}{2}
+\beamer@sectionintoc {3}{Fiscal cost of SGBs}{12}{0}{3}
+\beamer@sectionintoc {4}{Market consequences and macro risks}{23}{0}{4}
+\beamer@sectionintoc {5}{Policy adjustments and lessons}{28}{0}{5}
+\beamer@sectionintoc {7}{Appendix}{35}{1}{6}

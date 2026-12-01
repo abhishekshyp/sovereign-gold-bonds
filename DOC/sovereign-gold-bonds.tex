@@ -1,0 +1,1088 @@
+\documentclass[11pt,a4paper,twoside]{article}
+
+% The CPF house style. Options: notoc, lof, lot.
+\usepackage[lof, lot]{paper}
+
+% ============================================================
+% METADATA
+% ------------------------------------------------------------
+% Fill in all twelve fields. This is the entire setup for a new
+% paper; nothing in paper.sty needs to be touched.
+% ============================================================
+
+\PaperTitle{Paper gold, hidden risks}
+
+\PaperSubtitle{Fiscal costs and policy lessons from India’s sovereign gold bond programme}
+
+\PaperAuthors{Abhishek Kashyap\textsuperscript{1} \(\cdot\) Manish K. Singh\textsuperscript{1,2}}
+
+\PaperAffiliations{%
+	\textsuperscript{1} Department of Humanities and Social Sciences, Indian Institute of Technology Roorkee\par
+	\noindent
+	\textsuperscript{2} Visiting Research Fellow, XKDR Forum%
+}
+
+\PaperDate{30 November 2026}
+
+\PaperNumber{CPF-WP-2026-02}
+
+\PaperURL{https://cpfresearch.org/research/sovereign-gold-bonds-india}
+
+\AuthorEmails{abhishek.kashyap@cpfresearch.org and mks@hs.iitr.ac.in}
+
+\AuthorNote{%
+\AuthorEmails.
+	We thank Susan Thomas, Harsh Vardhan, Shantan Banala, and Ajay Shah
+	for their detailed and constructive feedback on earlier drafts.
+	We also acknowledge valuable comments from participants at the Public Finance and State Capacity Conference, which contributed to refining the empirical design. The views expressed in this paper are those of
+	the authors and do not necessarily reflect those of the institutions
+	with which they are affiliated. The analysis is not intended as an
+	evaluation of administrative performance, but rather as an assessment
+	of institutional design and operational incentives. All remaining
+	errors and interpretations are our own.
+}
+
+\PaperAbstract{%
+	India's Sovereign Gold Bond (SGB) scheme, launched in 2015 to reduce gold imports and financialise household savings, was an unusual experiment in sovereign debt management. The government borrowed in rupees but promised to repay at the prevailing gold price---effectively issuing commodity-indexed sovereign debt without purchasing gold or hedging the exposure. The fiscal consequences have been severe. Across the 24 redeemed tranches, the principal-weighted annualised cost to the exchequer averaged roughly 17.5 per cent---about 10.5 percentage points above the 7 per cent yield on conventional government securities of comparable maturity and ranging from 13.7 per cent on the lowest-cost tranche to 26.1 per cent on the highest. Not a single tranche fell below the break-even gold-appreciation rate of 4.67 per cent. The larger reckoning lies ahead: the unredeemed cohort of approximately \INR 65,000 crore, maturing between 2027 and 2032, already implies an annualised fiscal cost exceeding approximately 18 per cent at current gold prices. Yet the scheme failed to achieve its stated objective. Gold imports reached record levels in FY2024, unaffected by either SGBs or the elevated customs duties---raised from 4 to 15 per cent between 2012 and 2022---that preceded them. The sequential failure of both instruments suggests that India's gold-CAD problem is more structurally embedded than any single policy tool can address.
+}
+
+\PaperKeywords{%
+	Sovereign gold bonds, commodity-indexed debt, fiscal cost, current account deficit, gold imports, gold ETFs
+}
+
+\PaperJEL{E62, F32, G18, G28, H63}
+
+% ============================================================
+% CLOSING CATALOGUE
+% ------------------------------------------------------------
+% \addcpfpaper{Working paper no.}{Title}{URL}
+% List the three or four papers closest to yours. Do not list
+% the current paper.
+% ============================================================
+
+\addcpfpaper
+{CPF-WP-2026-01}
+{Borrowing with cash in hand: The fiscal cost of treasury conservatism}
+{https://cpfresearch.org/research/treasury-management-efficiency-indian-states}
+
+%\addcpfpaper
+%{CPF-WP-2026-02}
+%{Municipal Bonds in India: A Market in Form, Not in Function}
+%{https://www.cpfinance.org/municipal-bonds}
+
+% ============================================================
+% DOCUMENT BEGINS
+% ============================================================
+\begin{document}
+	
+	% Title page and table of contents.
+	\cpffrontmatter
+	
+	% ============================================================
+	% 1. Introduction
+	% ============================================================
+	\section{Introduction}
+	\label{sec:introduction}
+	
+	Few assets occupy a position in India's economic life quite like gold. From temple donations and dowries to family inheritance and rural collateral, gold has served simultaneously as ornament and insurance---a portable store of value through inflation, political instability, and credit-market imperfections. Indian households are estimated to hold over 25,000 tonnes of gold, worth more than \$3.8 trillion at current prices---an amount nearly equivalent to India's nominal GDP.\footnote{25{,}000 tonnes $= 25 \times 10^9$ grams; gold price at \INR{}13{,}000 per gram: $25 \times 10^9 \times 13{,}000 = 3.25 \times 10^{14}$ rupees $\div 85 \approx$ US\$3.8 trillion.} \footnote{To put this in perspective, the total market capitalisation of all listed stocks in India is roughly US\$5 trillion.} This vast private hoard has long attracted the attention of policymakers, who see in it both a symptom of financial underdevelopment and a source of macroeconomic vulnerability \citep{SaneSingh2025}. The policy concern is longstanding: as Y.V. Reddy noted at the turn of the century, gold's dual role as cultural asset and macroeconomic liability has posed a persistent challenge for Indian monetary management \citep{Reddy2002}.
+	
+	The vulnerability arises because India mines almost no gold domestically. Every gram must be imported, creating a well-documented feedback loop between gold demand, the current account, and the exchange rate. The mechanism runs as follows. Rising household demand for gold increases gold imports, which widens the merchandise trade deficit and, in turn, the current account deficit (CAD). A widening CAD increases demand for foreign exchange, putting depreciation pressure on the rupee. A weaker rupee, however, raises the rupee-denominated price of gold, which---because Indian households treat gold as a hedge against precisely such depreciation---further stimulates demand. The loop is self-reinforcing: gold demand widens the CAD, which weakens the rupee, which makes gold more attractive, which widens the CAD further. The gold–CAD nexus has been documented in the Indian policy literature, including from the perspective of the cultural and structural roots of domestic gold demand \citep{Prasad2014}.
+	
+	\begin{figure}[htbp]
+		\caption{The gold-CAD-currency feedback loop in India.}
+		\label{fig:gold-cad-loop}
+		\centering
+		\begin{tikzpicture}[
+			>=Latex,
+			node distance=1.6cm and 2.7cm,
+			box/.style={draw=CPFBlack,rounded corners=4pt,minimum width=3.6cm,minimum height=0.8cm,align=center,font=\small},
+			note/.style={align=center,font=\footnotesize\itshape}
+			]
+			\node[box] (demand) {Gold demand $\uparrow$};
+			\node[box,right=of demand] (imports) {Gold imports $\uparrow$};
+			\node[box,below=of imports] (cad) {CAD widens};
+			\node[box,left=of cad] (rupee) {Rupee depreciates};
+			\draw[->,thick] (demand) -- (imports);
+			\draw[->,thick] (imports) -- (cad);
+			\draw[->,thick] (cad) -- (rupee);
+			\draw[->,thick] (rupee) -- (demand);
+			\node[note,left=0.2cm of $(demand)!0.52!(rupee)$] {Rupee gold price rises;\\gold becomes more\\attractive as hedge};
+		\end{tikzpicture}
+	\end{figure}
+	
+	This is not a theoretical abstraction. The loop was dramatically visible during the ``taper tantrum'' of 2013, when India's CAD reached 4.8 per cent of GDP---driven in substantial part by gold imports that averaged 800--900 tonnes a year, accounting for nearly one-third of the trade deficit \citep{EPW2005, BIS2013}. The rupee lost almost 20 per cent of its value, import costs surged, and India was grouped among the ``Fragile Five'' emerging economies. The policy response was aggressive: the Reserve Bank of India introduced the “20:80” import rule, under which only 80 per cent of imported gold could be sold domestically, while the remaining 20 per cent had to be compulsorily exported in the form of value-added products such as jewellery. At the same time, gold import duties were sharply raised from 4 per cent in 2012 to 10 per cent in 2013.\footnote{The 20:80 rule was withdrawn in November 2014. Import duties were subsequently raised further to 12.5 per cent in 2019, and to 15 per cent by July 2022, before being cut sharply to 6 per cent in the 2024 Union Budget \citep{WGC2024_gold_import_duty_india}. The cut was reversed on 13~May 2026, when the duty was raised again from 6 to 15 per cent \citep{WGC2026_import_tightening}.}
+	
+	It was in this environment that the Sovereign Gold Bond (SGB) scheme was conceived. Announced in the Union Budget for 2015--16 and formally launched in November 2015, the scheme invited households to hold gold not as jewellery or coins, but as a dematerialised financial claim on the state. The government's stated objective, articulated in a Press Information Bureau release at the time of launch, was to “reduce the demand for physical gold and shift a part of the gold imported every year for investment purposes into financial savings through Gold Bonds” \citep{PIB2015}. The risk of gold price fluctuations was to be borne by a designated Gold Reserve Fund being created for this purpose, while the benefit to the government would arise in the form of a reduction in its cost of borrowing—an advantage that would, in turn, be transferred to this fund. A subsequent parliamentary response made the broader macroeconomic rationale explicit: the scheme aimed ``to mobilize the gold held by households and institutions in the country to put this gold into productive use and in the long run to reduce the current account deficit by reducing the country's reliance on the imports of gold'' \citep{PIB2018}.
+	
+	The pitch to investors was elegant: a fixed annual interest of 2.5 per cent, full market-linked gold price appreciation at redemption, no capital-gains tax on maturity---all backed by the sovereign guarantee of the Government of India. In effect, the state promised to transform an investment commodity into a safe, yield-bearing asset. More than \INR{}72,000 crore worth of SGBs were issued across 67 tranches before the scheme was quietly discontinued in 2024.
+	
+	Nearly a decade later, however, the scheme's record invites a different assessment. Gold prices have risen from approximately \INR{}2,700 per gram at the first issuance to over \INR{}12,500 per gram in 2025---an increase of more than four-fold. The government's outstanding SGB liabilities, estimated at approximately \INR{}1.12 lakh crore by market analysts, have grown far faster than any corresponding fiscal provision \citep{ThePrint2025}. Gold imports, meanwhile, have not declined; they reached a record \INR{}3,77,249 crore in FY2024, suggesting that the substitution effect was modest at best. To place the scheme's scale in context, the total amount raised through SGBs over nine years (\INR{}72,000 crore) represents less than 20 per cent of a single year's gold imports---hardly enough to alter the structural dynamics of India's gold demand or its current account.
+	
+	In February 2025, the government effectively acknowledged the scheme's failure on its own terms. At a post-budget press conference, Finance Minister Nirmala Sitharaman confirmed that no new SGB tranches would be issued. Economic Affairs Secretary Ajay Seth stated that SGBs had turned out to be ``a fairly high-cost borrowing for the government'' and that ``the government has chosen not to follow that path'' \citep{Outlook2025}.
+	
+	Given the background this paper asks three questions. First, precisely how expensive were SGBs relative to what the government would have paid had it borrowed the same amount through conventional government securities? Second, did the scheme achieve its stated objectives --- reducing gold imports and promoting the financialisation of household gold demand, or did it instead distort the emerging market for gold-linked financial instruments in India? Third, what are the macroeconomic risks embedded in a sovereign liability indexed to a commodity price that the government neither controls nor hedges against, and what does the SGB experience reveal about a broader pattern in the Indian state's approach to financial product design?
+	
+	To answer these questions, we develop a cost-comparison framework that decomposes the fiscal burden of SGBs into three components---the net coupon outflow, the gold-price appreciation payable at redemption, and the capital-gains tax revenue forgone---and measures the net excess of this burden over the counterfactual cost of 8-year government securities yielding approximately 7 per cent. We apply this framework to all 24 SGB tranches for which redemption data is available, with every calculation fully specified to enable replication. We complement this fiscal analysis with an examination of SGB issuance volumes, gold ETF assets under management, and gold import data to assess whether the scheme achieved its stated market objectives. Finally, we situate the macroeconomic risk of gold-indexed sovereign borrowing within the gold--CAD--currency feedback loop and compare India's approach with the commodity-linked debt experiences of other emerging economies.
+	
+	We make three contributions. First, we estimate that the 24 redeemed tranches imposed a net excess fiscal cost of approximately \INR{}6,009 crore over their eight-year tenure---roughly 84 per cent of the \INR{}7,124 crore raised---with not a single tranche falling below the break-even gold-appreciation rate of 4.67 per cent per annum. Second, we document how the scheme's privileged tax and return structure crowded out gold ETFs during a critical decade of financial deepening, while failing to reduce gold imports in any meaningful way. Third, we show that the SGB scheme did not break the gold--CAD--currency feedback loop but merely redirected the underlying commodity-price risk from households to the sovereign balance sheet, joining the customs duty as the second instrument to fail against a problem whose structural roots run deeper than either tool was designed to reach.
+	
+	\textit{A note on data sources.} Throughout this paper, gold prices refer to IBJA 999-purity prices as published by the RBI for SGB issuance and redemption \citep{RBI_SGB_Data}. Gold import data are from the Ministry of Commerce \citep{MoC_GoldImports}. Gold ETF AUM data are from the Association of Mutual Funds in India \citep{AMFI2025}. SGB issuance and redemption data are from RBI notifications. All fiscal cost calculations are the authors' own, and the methodology is fully specified in Section \ref{sec:costframework} to enable replication.
+	
+	The rest of the paper is organised as follows.
+	Section~\ref{sec:policy_architecture} describes the policy architecture of SGBs, including instrument design and the use of proceeds.
+	Section~\ref{sec:costframework} develops the fiscal cost framework and presents tranche-level estimates for all 24 redeemed tranches.
+	Section~\ref{sec:prospective} extends this analysis to the unredeemed cohort, estimating the prospective fiscal liability under alternative gold-price scenarios. Section~\ref{sec:substitution_distortion} examines the scheme's effects on India's gold market, documenting the crowding-out of gold ETFs and the failure to reduce gold imports. Section~\ref{sec:macroeconomic} analyses the macroeconomic risks embedded in the scheme, including the redirected feedback loop, rollover dependence, and comparisons with commodity-indexed sovereign debt elsewhere. Section~\ref{sec:policy_adjustments} assesses recent policy adjustments and draws broader institutional lessons. Section~\ref{sec:conclusion} concludes.
+	
+	% ============================================================
+	% 2. The policy architecture of SGBs
+	% ============================================================
+	\section{The policy architecture of SGBs}
+	\label{sec:policy_architecture}
+	
+	The SGB scheme was part of a trio of gold-related initiatives launched simultaneously on November~5, 2015---alongside the Gold Monetisation Scheme and the Indian Gold Coin---designed collectively to financialise India's gold economy.
+	
+	The scheme's architects articulated three objectives, each addressing a different dimension of India's gold problem.
+	
+	The first was external-sector stability. As discussed in Section \ref{sec:introduction}, gold imports had been a persistent source of current-account pressure. By offering a financial substitute for physical gold, policymakers hoped to reduce the outflow of foreign exchange associated with gold purchases. The logic was straightforward: each rupee invested in an SGB was meant to represent one less rupee spent on imported metal.
+	
+	The second objective was the financialisation of household savings. Indian households hold more than 80 per cent of their wealth in real assets---primarily real estate (77 per cent) and gold (11 per cent)---and only a small share in formal financial instruments \citep{Badarinza2017}. The authorities reasoned that converting even a fraction of gold holdings into paper claims would deepen the banking system and capital markets. The SGB offered a symbolic bridge between tradition and modern finance: investors could retain their psychological comfort with ``gold'' while contributing to formal savings.
+	
+	The third, less publicised, objective was cheaper government borrowing. Since investors receive only a 2.50 per cent annual coupon and the principal is denominated in grams of gold rather than rupees, the effective borrowing cost could, in theory, be lower than standard government securities---provided gold prices remained stable or declined. In this sense, the SGB was simultaneously a financial-inclusion product and a debt-management experiment.
+	
+	\subsection{Instrument design}
+	
+	Sovereign Gold Bonds are government securities denominated in grams of gold, issued by the Reserve Bank of India on behalf of the Government of India under the Government Securities Act, 2006 (R. B. India, Sovereign Gold Bond Scheme: Frequently Asked Questions 2019). They are issued in multiples of one gram, with a minimum subscription of one gram (initially two grams) and an annual ceiling of 4 kg per individual, 4 kg per HUF, and 20 kg for trusts. The tenure is eight years, with an exit option available from the fifth year onward at semi-annual redemption windows announced by the RBI.
+	
+	The return structure has two components. First, investors receive a fixed interest of 2.50 per cent per annum (2.75 per cent for the first five tranches), paid semi-annually and credited directly to their bank accounts. This interest is taxable at the investor's applicable income-tax slab rate, and no TDS is deducted at source. Second, the redemption price at maturity is linked to the prevailing market price of gold: specifically, the simple average of the closing price of 999-purity gold for the three business days preceding the redemption date, as published by the India Bullion and Jewellers Association (IBJA). The investor thus receives both a fixed coupon and the full gold-price appreciation---a combination no private instrument offers.
+	
+	The tax treatment, until the 2026 Budget amendments, was exceptionally generous. Capital gains arising on redemption at maturity were fully exempt from tax for all holders---whether they acquired the bonds through primary subscription or in the secondary market. Bonds sold before maturity on exchanges attracted capital-gains tax at applicable rates. This created a powerful arbitrage: an investor could buy SGBs in the secondary market at a discount and, by holding to maturity, enjoy tax-free capital gains that would be fully taxable on an equivalent gold ETF. Table~\ref{tab:sgb_comparison} summarises the key differences.
+	
+	The bonds are tradable on stock exchanges, providing secondary-market liquidity, and can be pledged as collateral for loans at a loan-to-value ratio set by the RBI. These features---sovereign guarantee, fixed coupon, gold-price appreciation, tax exemption, and collateral eligibility---made SGBs among the most attractive retail investment instruments in India. From the investor's perspective, SGBs dominated every alternative form of gold investment on virtually every parameter.
+	
+	\begin{table}[htbp]
+		\caption{SGB vs other forms of gold investment.}
+		\label{tab:sgb_comparison}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}YYYY@{}}
+			\toprule
+			Parameter & SGB & Physical Gold & Gold ETFs/MF & Digital Gold \\
+			\midrule
+			Storage & No physical storage; government-backed & Risk of theft; storage cost & Vaults; low risk & Vaults; low risk \\
+			Regulation & RBI (Govt. of India) & Largely unregulated & SEBI-regulated & Not fully regulated \\
+			Transaction costs & None (no making charges, GST, or expense ratio) & Making charges (8--35\%); GST applicable & Expense ratio (up to \(\sim\)1\%) & GST (3\%) + commissions \\
+			Interest & Fixed 2.50\% p.a. & None & None & None \\
+			Capital gains at maturity & Exempt (primary subscriber, held to maturity) * & Taxable & Taxable & Taxable \\
+			Liquidity & Tradable on exchanges; redeemable via RBI & Sell to jeweller & Redeem via AMC & Instant liquidation \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Notes: *post-Budget 2026 rules. Earlier, all redemptions at maturity were tax-exempt regardless of acquisition mode. See Section~\ref{sec:policy_adjustments}.}
+	\end{table}
+	
+	\subsection{How SGB proceeds are used}
+	\label{subsec:sgb_proceeds_use}
+	
+	The RBI's FAQ describes SGBs as ``government securities denominated in grams of gold'' that are ``substitutes for holding physical gold.'' Investors ``pay the issue price in cash and the bonds will be redeemed in cash on maturity.'' The bonds are issued ``on behalf of Government of India'' under the Government Securities Act, 2006 (RBI FAQ). What the FAQ does not state---but what follows directly from the legal and institutional framework---is that the proceeds from SGB issuances are credited to the Government of India's Consolidated Fund and treated as part of its internal debt. They are not used to purchase or store physical gold, nor are they deployed to acquire gold-linked hedging instruments.
+	
+	In other words, SGBs are conventional sovereign borrowings whose repayment value happens to be indexed to the price of gold. The government receives rupees from investors and spends them as part of its general borrowing programme. At maturity, it must pay back the prevailing gold price in rupees---regardless of what has happened to gold prices in the intervening eight years. No corresponding asset exists on the government's balance sheet to offset this liability.
+	
+	This design choice distinguishes SGBs from commodity-linked fiscal frameworks adopted by other sovereigns. Chile, for instance, issues inflation-indexed bonds (the bonos tesoreria UF) denominated in a unit linked to the consumer price index, but Chile's broader framework includes a copper stabilisation fund (the Economic and Social Stabilization Fund, or FEES) that accumulates reserves precisely when commodity revenues are high. Oil-exporting countries similarly maintain sovereign wealth funds that create asset-side buffers against commodity-linked liabilities. India's SGB scheme has no such counterpart. The government has written a set of long-dated, gold-indexed liabilities without building any hedge, reserve, or sinking fund against them.
+	
+	% ============================================================
+	% 3. Estimating the fiscal cost of SGBs
+	% ============================================================
+	\section{Estimating the fiscal cost of SGBs}
+	\label{sec:costframework}
+	
+	The government's fiscal cost from issuing SGBs has three components: the net coupon outflow, the gold-price appreciation payable at redemption, and the capital-gains tax revenue forgone due to the tax exemption on SGB redemptions. We define these precisely.
+	
+	Let $P$ denote the notional principal (normalised to 100 for percentage arithmetic), $C$ the coupon rate on SGBs (2.50 per cent p.a. for most tranches; 2.75 per cent for the first five), $t_{\text{inc}}$ the investor's marginal income-tax rate on coupon income (assumed at 30 per cent), $g$ the annualised gold-price appreciation in rupee terms (computed as the CAGR of the redemption price over the issue price), and $t_{\text{cg}}$ the capital-gains tax rate that the government forgoes on tax-exempt SGB redemptions (taken as 12.5 per cent, reflecting the post-2024 long-term capital gains rate on listed securities).
+	
+	The three cost components, expressed as percentages of principal per annum, are:
+	
+	\begin{align}
+		\text{Net coupon cost} &= C \times (1 - t_{\text{inc}}) \label{eq:coupon} \\
+		\text{Gold appreciation cost} &= g \label{eq:appreciation} \\
+		\text{Forgone capital-gains tax} &= t_{\text{cg}} \times g \label{eq:forgone}
+	\end{align}
+	
+	The net coupon cost in Equation~\eqref{eq:coupon} reflects the fact that the coupon is taxable income for investors, so the government recoups a fraction $t_{\text{inc}}$ through income tax. The gold appreciation cost in Equation~\eqref{eq:appreciation} is the annualised increase in the redemption liability---the core driver of SGB cost. The forgone capital-gains tax in Equation~\eqref{eq:forgone} is an opportunity cost: it represents the revenue the government does not collect because SGB capital gains are exempt, relative to a world in which the same investor earned the same return on a taxable instrument.
+	
+	The \textbf{full fiscal impact} is the sum:
+	\begin{equation}
+		F = C(1 - t_{\text{inc}}) + g(1 + t_{\text{cg}}) \label{eq:full}
+	\end{equation}
+	
+	However, $F$ alone does not answer the relevant policy question: \textit{how much more did the government pay by choosing SGBs instead of borrowing through conventional G-secs?} To answer this, we must subtract the counterfactual cost. If the government had not issued SGBs, it would have raised the same amount through standard market borrowing at the prevailing G-sec yield, which we denote $R$. For the 8-year tenures relevant to these tranches (issued between 2015 and 2018), the weighted-average yield on comparable government securities was approximately 7 per cent.\footnote{The weighted average yield on 8-year government securities during the issuance period of the redeemed tranches (November~2015 to November~2018) ranged from approximately 6.5 to 7.5 per cent. We use $R = 7\%$ as a conservative central estimate.} The \textbf{net excess fiscal cost} is:
+	\begin{equation}
+		E = F - R = C(1 - t_{\text{inc}}) + g(1 + t_{\text{cg}}) - R \label{eq:excess}
+	\end{equation}
+	
+	A positive $E$ means SGBs were more expensive than conventional borrowing; a negative $E$ means they were cheaper. The total excess cost over the bond's tenure, in rupee terms, is $E \times P \times T / 100$, where $P$ is the amount raised (in crore) and $T$ is the tenure in years.
+	
+	\subsection{Break-even analysis}
+	\label{subsec:breakeven}
+	
+	Equation~\eqref{eq:excess} yields a natural break-even condition. Setting $E = 0$ and solving for $g$:
+	\begin{equation}
+		g^{*} = \frac{R - C(1 - t_{\text{inc}})}{1 + t_{\text{cg}}} \label{eq:breakeven}
+	\end{equation}
+	
+	For the standard parameters ($C = 2.50\%$, $t_{\text{inc}} = 0.30$, $t_{\text{cg}} = 0.125$, $R = 7.0\%$):
+	\[
+	g^{*} = \frac{7.00 - 1.75}{1.125} = \frac{5.25}{1.125} = 4.67\%
+	\]
+	
+	If annual gold appreciation exceeds approximately 4.67 per cent, SGBs are more expensive than conventional government borrowing on a full fiscal-impact basis. For a pure cash-cost comparison (excluding forgone CGT), the break-even is higher: $g^{*}_{\text{cash}} = R - C(1-t_{\text{inc}}) = 5.25\%$.
+
+\paragraph{The break-even in real terms.} The threshold is more revealing in real terms. Indian monetary policy targets CPI inflation of 4 per cent within a tolerance band of 2 to 6 per cent, a framework agreed between the government and the RBI in February~2015 and made statutory in 2016. The 4 per cent anchor was therefore known when the scheme was designed. At on-target inflation, the break-even of 4.67 per cent corresponds to a real rupee gold return of only
+\[
+\frac{1.0467}{1.04} - 1 \approx 0.6\% \text{ per year},
+\]
+and the cash break-even of 5.25 per cent to about 1.2 per cent, against a real yield of $1.07/1.04 - 1 \approx 2.9$ per cent on the counterfactual G-sec. SGBs could beat conventional borrowing only if gold, an asset Indian households hold precisely as an inflation hedge, earned almost nothing above inflation for eight years. Exchange-rate arithmetic narrows the margin further. If the dollar gold price merely kept pace with US inflation of about 2 per cent, and the rupee depreciated in line with a 2-percentage-point inflation differential, the rupee gold price would rise by $(1.02 \times 1.02) - 1 \approx 4.0$ per cent a year: 86 per cent of the break-even, before gold earns any real return at all. At the upper edge of the tolerance band (6 per cent), inflation alone exceeds the break-even. Even in the relatively subdued period before the 2019 rally, SGB issue prices rose from \INR{}2,684 (2015-I, November~2015) to \INR{}3,196 (2019-20 Series~I, June~2019), about 5.1 per cent a year, already above the threshold. The 24 redeemed tranches realised 10.5--21.6 per cent.
+	
+	\begin{table}[htbp]
+		\caption{Annualised fiscal cost of SGBs under alternative gold-return scenarios (\% of principal per year).}
+		\label{tab:scenarios}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.10\textwidth}RRRRR@{}}
+			\toprule
+			$g$ (\%)
+			& Direct cash cost (\%)
+			& Full fiscal impact (\%)
+			& Net excess (cash)
+			& Net excess ($t_{\text{cg}} = 12.5\%$)
+			& Net excess ($t_{\text{cg}} = 30\%$) \\
+			\midrule
+			0  & 1.75  & 1.75  & $-$5.25  & $-$5.25  & $-$5.25 \\
+			5  & 6.75  & 7.38  & $-$0.25  & $+$0.38  & $+$1.25 \\
+			10 & 11.75 & 13.00 & $+$4.75  & $+$6.00  & $+$7.75 \\
+			15 & 16.75 & 18.63 & $+$9.75  & $+$11.63 & $+$14.25 \\
+			20 & 21.75 & 24.25 & $+$14.75 & $+$17.25 & $+$20.75 \\
+			30 & 31.75 & 35.50 & $+$24.75 & $+$28.50 & $+$33.75 \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Notes: Direct cash cost $= 1.75\% + g$. Full fiscal impact $= 1.75\% + g(1 + t_{\text{cg}})$. Net excess cost $=$ full fiscal impact $- 7\%$. Assumes $C = 2.50\%$ and $t_{\text{inc}} = 30\%$.}
+	\end{table}
+	
+	Table~\ref{tab:scenarios} reveals that the SGB instrument is fiscally attractive only in a narrow regime of low gold appreciation---roughly below 4.67 per cent per annum. At the 10--15 per cent annualised returns observed in the redeemed tranches, the net excess cost runs between 6 and 12 percentage points above the counterfactual. At 20 per cent gold appreciation---close to what the later tranches experienced---the excess reaches 17 percentage points. Given gold's historical volatility and the sustained rally since 2019, the assumption of low gold appreciation on which the scheme's fiscal logic rested was, in retrospect, a poor bet.
+	
+	\subsection{Worked example: the 2015-I tranche}
+	
+	We illustrate the methodology with the first SGB tranche ever issued, to enable readers to verify every subsequent calculation.
+	
+	\textit{Parameters.} The 2015-I tranche, the first SGB issuance, was issued on November~30, 2015 (FY2016) at \INR{}2,684 per gram and redeemed on November~30, 2023 at \INR{}6,132 per gram. A total of 9,13,571 grams were subscribed, raising \INR{}245.20 crore. The coupon for this tranche was 2.75 per cent (the first five tranches carried 2.75 per cent; subsequent ones carry 2.50 per cent). Tenure: 8 years.
+	
+	\textit{Step 1: Gold appreciation.} The annualised gold return (CAGR) is:
+	\[
+	g = \left(\frac{6{,}132}{2{,}684}\right)^{1/8} - 1 = (2.2847)^{0.125} - 1 = 0.1088 = 10.88\%
+	\]
+	
+	\textit{Step 2: Annualised cost components (\% of principal per year).}
+	\begin{itemize}
+		\item Net coupon cost: $2.75\% \times (1 - 0.30) = 1.925\%$
+		\item Gold appreciation cost: $g = 10.88\%$
+		\item Forgone CGT: $12.5\% \times 10.88\% = 1.36\%$
+		\item Full fiscal impact: $1.925 + 10.88 + 1.36 = 14.16\%$
+	\end{itemize}
+	
+	\textit{Step 3: Net excess over counterfactual.}
+	\[
+	E = 14.16\% - 7.00\% = 7.16\% \text{ per annum}
+	\]
+	
+	\textit{Step 4: Total excess cost over 8 years.}
+	\[
+	\text{\INR{}}245.20 \times \frac{7.16}{100} \times 8 = \text{\INR{}}140.5 \text{ crore}
+	\]
+	
+	This means the government paid approximately \INR{}140 crore more over eight years on this single tranche than it would have paid by borrowing the same \INR{}245 crore through a conventional 8-year G-sec at 7 per cent. The excess cost amounts to 57 per cent of the principal raised.
+	
+	\subsection{Tranche-level results}
+	
+	\begin{table}[htbp]
+		\caption{Net excess fiscal cost of redeemed SGB tranches (over 7\% G-sec counterfactual).}
+		\label{tab:tranche_results}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}RRRRRR@{}}
+			\toprule
+			Tranche
+			& Issue price (\INR)
+			& Redemption price (\INR)
+			& CAGR ($g$, \%)
+			& Full fiscal impact (\%)
+			& Amount raised (\INR~Cr.)
+			& Net excess cost (\INR~Cr.) \\
+			\midrule
+			2015-I              & 2,684 & 6,132  & 10.9 & 14.2 &   245.2 &   140.5 \\
+			2016-I              & 2,600 & 6,271  & 11.6 & 15.0 &   746.2 &   478.3 \\
+			2016-II             & 2,916 & 6,601  & 10.8 & 14.0 &   326.5 &   183.4 \\
+			2016-17 Ser.~I      & 3,119 & 6,938  & 10.5 & 13.7 &   921.0 &   497.3 \\
+			2016-17 Ser.~II     & 3,150 & 7,517  & 11.5 & 14.8 &   824.0 &   517.2 \\
+			2016-17 Ser.~III    & 3,007 & 7,788  & 12.6 & 16.0 & 1,081.9 &   775.6 \\
+			2016-17 Ser.~IV     & 2,943 & 8,624  & 14.4 & 17.9 &   653.6 &   571.6 \\
+			2017-18 Ser.~I      & 2,951 & 9,486  & 15.7 & 19.4 &   598.4 &   595.0 \\
+			2017-18 Ser.~II     & 2,830 & 9,924  & 17.0 & 20.9 &   665.0 &   737.0 \\
+			2017-18 Ser.~III    & 2,956 & 12,567 & 19.8 & 24.1 &    78.3 &   106.8 \\
+			2017-18 Ser.~IV     & 2,987 & 12,704 & 19.8 & 24.1 &   113.2 &   154.5 \\
+			2017-18 Ser.~V      & 2,971 & 11,992 & 19.1 & 23.2 &    51.7 &    67.0 \\
+			2017-18 Ser.~VI     & 2,945 & 12,066 & 19.3 & 23.4 &    45.2 &    59.4 \\
+			2017-18 Ser.~VII    & 2,934 & 12,350 & 19.7 & 23.9 &    51.4 &    69.4 \\
+			2017-18 Ser.~VIII   & 2,961 & 12,300 & 19.5 & 23.7 &    40.2 &    53.6 \\
+			2017-18 Ser.~IX     & 2,964 & 12,484 & 19.7 & 23.9 &    31.3 &    42.3 \\
+			2017-18 Ser.~X      & 2,961 & 12,820 & 20.1 & 24.4 &    31.8 &    44.2 \\
+			2017-18 Ser.~XI     & 2,952 & 12,801 & 20.1 & 24.4 &    24.1 &    33.5 \\
+			2017-18 Ser.~XII    & 2,890 & 13,245 & 21.0 & 25.3 &    32.1 &    47.1 \\
+			2017-18 Ser.~XIII   & 2,866 & 13,563 & 21.4 & 25.9 &    37.8 &    57.1 \\
+			2017-18 Ser.~XIV    & 2,881 & 13,486 & 21.3 & 25.7 &    94.3 &   141.1 \\
+			2018-19 Ser.~I      & 3,114 & 14,901 & 21.6 & 26.1 &   202.5 &   308.9 \\
+			2018-19 Ser.~II     & 3,146 & 14,425 & 21.0 & 25.3 &    98.2 &   144.1 \\
+			2018-19 Ser.~III    & 3,183 & 14,024 & 20.4 & 24.7 &   130.3 &   184.1 \\
+			\midrule
+			\textbf{Total}
+			& & & & &
+			\textbf{7,124.2}
+			& \textbf{6,009.1} \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Source: RBI issue and redemption prices; authors' calculations. Net excess cost $= [\text{full fiscal impact} - 7\%] \times \text{principal} \times 8\text{ years}$. Full fiscal impact $= C(1-t_{\text{inc}}) + g(1+t_{\text{cg}})$, where $t_{\text{inc}} = 0.30$ and $t_{\text{cg}} = 0.125$. The first five tranches carry $C = 2.75\%$; the remaining tranches carry $C = 2.50\%$.}
+	\end{table}
+	
+	Across the 24 redeemed tranches, the government raised \INR{}7,124 crore through SGBs and incurred a total net excess cost---relative to what it would have paid on conventional G-secs---of approximately \INR{}6,009 crore over the eight-year tenure. This amounts to roughly 84 per cent of the total principal raised: for every \INR{}100 borrowed through SGBs, the government paid approximately \INR{}84 more than it would have paid through standard market borrowing. On an annualised basis, the excess averaged approximately 10.5 percentage points of principal per year.
+	
+	To place this in perspective:
+	\begin{itemize}%[nosep]
+		\item The \INR{}6,009 crore excess cost represents the fiscal price of having chosen a gold-indexed instrument over a fixed-rate one for this subset of borrowing. It is not a trivial sum, though it is small relative to the government's total annual interest bill (approximately \INR{}10 lakh crore in FY2024).
+		\item The 24 redeemed tranches represent only the early, smaller issuances. The much larger issuances of FY2021--24---when approximately \INR{}62,000 crore was raised---will mature at gold prices that, if the current trend continues, could imply proportionally larger excess costs.
+		\item The annualised CAGR of gold appreciation across these tranches ranged from 10.5 per cent (2016-17 Series~I) to 21.6 per cent (2018-19 Series~I)---far above the 4.67 per cent break-even. Not a single tranche fell below the break-even threshold.
+	\end{itemize}
+	
+	The investor-side mirror of this fiscal cost is visible in return data. Across the redeemed
+	tranches, SGBs delivered an XIRR of 12--23 per cent, consistently exceeding gold ETF
+	returns by 2--4 percentage points---the precise magnitude of the state subsidy embedded
+	in the coupon and tax exemption. The fiscal cost documented in
+	Table~\ref{tab:tranche_results} is, in effect, the exchequer's bill for providing investors
+	with sovereign-guaranteed, tax-free, equity-like returns that no private instrument could
+	replicate.
+	
+	The findings reported above, while significant in absolute terms, represent only the early vintage of the scheme. The 24 redeemed tranches raised \INR{}7,124 crore—roughly 10~per cent of total SGB issuance of approximately \INR{}72,000 crore. The remaining cohort of 43 tranches, issued between January 2019 (FY2019) and FY2024, accounts for approximately \INR{}65,150 crore---of which roughly \INR{}62,000 crore was raised in FY2021--24 alone---and will begin maturing from FY2027, with the bulk of redemptions falling in FY2029--32. Section \ref{sec:prospective} develops prospective estimates of the fiscal liability embedded in this cohort under alternative assumptions about gold prices at redemption.
+	
+	% ============================================================
+	% 4. Prospective fiscal liability of unredeemed tranches
+	% ============================================================
+	\section{Prospective fiscal liability of unredeemed tranches}
+	\label{sec:prospective}
+	
+	The backward-looking analysis in Section \ref{sec:costframework}
+	establishes that every redeemed tranche exceeded the break-even gold-appreciation rate of 4.67~per cent. The more consequential fiscal question, however, concerns the cohort of tranches that has not yet matured. Of the approximately \INR{}72,000~crore raised across 67~tranches, roughly \INR{}65,150~crore was issued between January 2019 (FY2019) and FY2024—a period during which gold prices rose sharply, driven by pandemic-era monetary accommodation, central-bank reserve diversification (particularly following the 2022 sanctions on Russian foreign reserves), and a structurally elevated geopolitical risk premium. These tranches carry eight-year tenures and will begin maturing from FY2027~onward, with the bulk of redemptions falling between FY2029 and FY2032.
+	
+	\paragraph{Assumptions and their rationale.}
+	\label{para:assumptions}
+	
+	The prospective estimates in this section rest on five assumptions, each stated
+	explicitly below.
+	
+	\begin{enumerate}
+		\item \textbf{Principal at risk: \INR{}65,150 crore.} This is the principal raised by the 43 tranches issued from SGB 2018--19 Series~IV onward, computed tranche by tranche from RBI data as issue price $\times$ units subscribed. It equals the government's total issuance of \INR{}72,274 crore across 67 tranches less the \INR{}7,124 crore raised by the 24 redeemed tranches (Table~\ref{tab:tranche_results}). We treat \INR{}65,150 crore as the effective principal at risk; premature redemptions to date are small and are ignored.
+		
+		\item \textbf{Weighted-average issue price: \INR{}5,307 per gram.}
+		IBJA-published issue prices for SGB tranches in FY2019--24 ranged from
+		approximately \INR{}3,119 (SGB 2018--19 Series IV) to \INR{}6,263
+		(SGB 2023--24 Series IV). Weighting each tranche's issue price by the units (grams)
+		subscribed, the average issue price for the unredeemed cohort is \INR{}5,307
+		per gram. Because issuance was concentrated in the later, higher-priced
+		tranches, this lies well above the simple average of tranche issue prices
+		(approximately \INR{}4,662).
+		
+		\item \textbf{Coupon rate: 2.50~per cent per annum.} All tranches issued
+		from 2016--17 Series~III (November 2016) onward carry a coupon of 2.50~per cent. The 2.75~per cent
+		rate applied only to the first five tranches, all of which are already
+		redeemed. This assumption introduces no material uncertainty.
+		
+		\item \textbf{Tax parameters: $t_{\mathrm{inc}} = 0.30$;
+			$t_{\mathrm{cg}} = 0.125$.} Consistent with Sections~\ref{sec:costframework},
+		we apply a 30~per cent marginal income-tax rate on
+		coupon income and a 12.5~per cent long-term capital-gains rate on redemption
+		proceeds. Under the Budget~2026 amendments (Table~\ref{tab:tax_changes}), the capital-gains
+		exemption on maturity redemptions is retained for primary subscribers; we
+		therefore continue to apply $t_{\mathrm{cg}} = 0.125$ as a forgone-revenue
+		cost to the government, consistent with the framework in Equation~(\ref{eq:full}).
+		
+		\item \textbf{Counterfactual borrowing rate: $R = 7$~per cent.} This is the
+		same conservative central estimate used throughout Section \ref{sec:costframework},
+		representing the weighted-average yield on 8-year government securities
+		during the issuance period. Using the same $R$ preserves comparability with
+		the backward-looking estimates in Table \ref{tab:tranche_results}.
+	\end{enumerate}
+	
+	\paragraph{Break-even gold price for the unredeemed cohort.}
+	
+	Setting the net excess cost $E = 0$ in Equation~(\ref{eq:excess}) and solving
+	for the terminal gold price $P^*_T$ given an issue price $P_0 = 5{,}307$ and
+	tenure $T = 8$~years:
+	
+	\begin{equation}
+		g^* = 4.67\% \implies P^*_T = P_0 \times (1 + g^*)^T
+		= 5{,}307 \times (1.0467)^8 \approx \text{\INR{}}7{,}646 \text{ per gram.}
+		\label{eq:breakeven_price}
+	\end{equation}
+	
+	As of March~2026, the IBJA average gold price for 999-purity gold stands at
+	\INR{}15{,}386 per gram, more than double the break-even price of
+	\INR{}7{,}646 derived from the weighted-average issue price of the FY2019--FY2024
+	issuance cohort.\footnote{IBJA monthly average price, March 2026. The break-even
+		price is computed at the weighted-average issue price of \INR{}5{,}307/gram for
+		the unredeemed cohort using Equation~(\ref{eq:breakeven}).}
+	
+	For the government's position to break even on the FY2019-FY2024 cohort,
+	gold prices would need to \textit{decline} by approximately 50~per cent from
+	current levels and remain there through the redemption date. This is not a
+	plausible base case: it would require a reversal of the structural demand
+	dynamics---central-bank accumulation, persistent Indian household demand, and
+	the dollar-hedging motive---that have driven gold's appreciation at roughly
+	14--15~per cent per annum in rupee terms since FY2020.
+	
+	\paragraph{Scenario analysis.}
+	
+	Table \ref{tab:prospective} presents the net excess fiscal cost of the unredeemed
+	cohort under multiple terminal gold-price scenarios. A fifth row
+	anchored to the March~2026 IBJA average of \INR{}15{,}386/gram is included as the
+	``current market'' reference point. The cost components follow directly from
+	Equation~(\ref{eq:excess}) of Section \ref{sec:costframework}; no new formula is
+	introduced.
+	
+	\begin{table}[htbp]
+		\caption{Prospective net excess fiscal cost of unredeemed SGB tranches under alternative gold-price scenarios at maturity (\INR{}65,150~crore notional; weighted-average issue price \INR{}5,307/gram; 8-year tenure).}
+		\label{tab:prospective}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}RRRRR@{}}
+			\toprule
+			Gold price at maturity
+			& Implied $g$ (CAGR)
+			& Full fiscal impact (\% p.a.)
+			& Net excess over 7\% (\% p.a.)
+			& Total excess cost (\INR{}Cr.)
+			& As \% of principal \\
+			\midrule
+			\INR{}7,646/gram
+			& 4.67\%
+			& 7.00\%
+			& 0.00\%
+			& 0
+			& 0\% \\
+			
+			\INR{}8,000/gram
+			& 5.26\%
+			& 7.67\%
+			& 0.67\%
+			& 3,503
+			& 5\% \\
+			
+			\INR{}10,000/gram
+			& 8.24\%
+			& 11.02\%
+			& 4.02\%
+			& 20,961
+			& 32\% \\
+			
+			\INR{}13,000/gram
+			& 11.85\%
+			& 15.08\%
+			& 8.08\%
+			& 42,121
+			& 65\% \\
+			
+			\INR{}15,386/gram$^{\dagger}$
+			& 14.23\%
+			& 17.76\%
+			& 10.76\%
+			& 56,081
+			& 86\% \\
+			
+			\INR{}16,000/gram
+			& 14.79\%
+			& 18.39\%
+			& 11.39\%
+			& 59,366
+			& 91\% \\
+			
+			\INR{}20,000/gram
+			& 18.04\%
+			& 22.04\%
+			& 15.04\%
+			& 78,404
+			& 120\% \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{$^{\dagger}$ IBJA monthly average, March~2026 (current market reference). Notes: Full fiscal impact $= C(1-t_{\text{inc}}) + g(1+t_{\text{cg}})$, where $C = 2.50\%$, $t_{\text{inc}} = 0.30$, and $t_{\text{cg}} = 0.125$. Net excess cost $=$ full fiscal impact $- 7\%$. Total excess cost $=$ net excess cost $\times$ \INR{}65,150~crore $\times 8$ years $\div 100$. The break-even row (\INR{}7,646/gram) represents the gold price at which SGBs cost exactly as much as conventional 8-year G-secs under the stated assumptions. Gold prices at maturity (FY2027--32) are projections; actual redemption prices are based on the simple average of the three preceding IBJA business-day prices. All figures are the authors' calculations.}
+	\end{table}
+	
+	Two observations merit emphasis. First, at the March~2026 IBJA average of
+	\INR{}15{,}386 per gram, the unredeemed cohort already embeds an implied excess
+	fiscal cost of approximately \INR{}56{,}081 crore—about 86~per cent of the total
+	principal—\textit{even if gold prices remain at current levels through
+		maturity}. The break-even threshold of \INR{}7,646 lies nearly 50~per cent below
+	the prevailing market price, indicating that the fiscal breakeven has been
+	decisively surpassed.
+	
+	Second, the \INR{}20{,}000/gram scenario—while requiring further appreciation
+	from current levels—does not represent an extreme outcome. At this level, the
+	excess fiscal cost rises to roughly \INR{}78{,}404~crore, or 120~per cent of the
+	principal. Given that gold has delivered sustained double-digit returns in
+	rupee terms in recent years, such an outcome is well within the bounds of recent
+	historical experience. The broader implication is that, unless there is a sharp
+	and persistent correction in gold prices, the fiscal burden associated with the
+	unredeemed cohort is likely to remain substantial and, in most plausible
+	scenarios, exceed the initial principal raised.
+	
+	\paragraph{Comparison with the redeemed cohort.}
+	
+	To place the prospective figures in context, Table \ref{tab:comparison} compares
+	the key parameters of the redeemed and unredeemed cohorts side by side.
+	
+	\begin{table}[htbp]
+		\caption{Redeemed versus unredeemed SGB cohorts: Key fiscal parameters.}
+		\label{tab:comparison}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.40\textwidth}RR@{}}
+			\toprule
+			Parameter
+			& Redeemed cohort (24 tranches)
+			& Unredeemed cohort (43 tranches, est.) \\
+			\midrule
+			Principal raised (\INR{}crore)
+			& 7,124
+			& $\approx 65{,}150$ \\
+			
+			Share of total issuance
+			& $\approx 10\%$
+			& $\approx 90\%$ \\
+			
+			Approx.\ issue price range (\INR{}/gram)
+			& 2,600--3,183
+			& 3,119--6,263 \\
+			
+			Maturity window
+			& FY2024--27
+			& FY2027--32 \\
+			
+			Observed/projected $g$ (CAGR)
+			& 10.5--21.6\%
+			& 5.3--18.0\% (scenarios) \\
+			
+			Break-even gold price (\INR{}/gram)
+			& 3,700--4,590
+			& $\approx 7{,}646$ \\
+			
+			Current price vs.\ break-even
+			& ---
+			& $\approx +101\%$ above break-even \\
+			
+			Net excess cost (\INR{}crore)
+			& 6,009
+			& 3,503--78,404 (scenarios) \\
+			
+			Net excess at current price (\INR{}crore)
+			& ---
+			& $\approx 56{,}081$ \\
+			
+			Net excess as \% of principal
+			& 84.3\%
+			& 5--120\% (scenarios) \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Notes: Break-even gold prices for the redeemed cohort are computed tranche by tranche using Equation~(\ref{eq:breakeven}); the range reflects the variation in issue prices across the 24 tranches. The unredeemed-cohort break-even price is computed using the weighted-average issue price of \INR{}5,307/gram. ``Current price'' refers to the IBJA monthly average for March~2026 (\INR{}15,386/gram). Unredeemed-cohort net excess costs correspond to the scenarios reported in Table~\ref{tab:prospective}. The 43 unredeemed tranches are the residual of 67 total tranches less 24 redeemed tranches.}
+	\end{table}
+	
+	The contrast is stark. The redeemed cohort—the basis for most prior estimates of
+	SGB fiscal cost—accounted for less than one-tenth of total issuance, with issue
+	prices in the range of \INR{}2{,}600–3{,}183 per gram. At those levels, the
+	break-even threshold of \INR{}3{,}700–4{,}590 was exceeded in an environment where
+	gold’s appreciation was still in its relatively early phase.
+	
+	The unredeemed cohort, by contrast, represents roughly 90~per cent of total
+	issuance (approximately \INR{}65{,}150 crore) and was issued at substantially
+	higher prices (\INR{}3{,}119–6{,}263 per gram, with a weighted average of
+	\INR{}5{,}307). This cohort now faces a gold market that has re-rated to
+	\INR{}15{,}386—over 100~per cent above its break-even level of
+	\INR{}7{,}646. Even in the absence of further price increases, the break-even
+	condition has been decisively breached. The relevant fiscal question is therefore
+	no longer \textit{whether} excess costs will arise, but \textit{how large} they
+	will be. At current prices, the implied excess fiscal burden on the unredeemed
+	cohort already stands at approximately \INR{}56{,}081 crore, with upside risks
+	remaining firmly skewed in the event of continued gold-price strength.
+	
+	% ============================================================
+	% 5. Market consequences: Substitution and ETF distortion
+	% ============================================================
+	\section{Market consequences: Substitution and ETF distortion}
+	\label{sec:substitution_distortion}
+	
+	Over the past two decades, gold exchange-traded funds (ETFs) have become the principal vehicle for investors seeking gold exposure as a financial asset. Regulated by SEBI, backed by physical gold held with custodians, and priced transparently through exchanges, gold ETFs integrate gold into the formal financial system on market terms. Each unit of a gold ETF represents approximately one gram of physical gold, and the fund manager must purchase gold to back new subscriptions. ETFs thus create a direct link between financial demand and the physical gold market.
+	
+	The SGB entered this market as a state-backed competitor offering strictly superior terms. As Table \ref{tab:sgb_comparison} documented, SGBs matched or exceeded gold ETFs on every parameter that matters to an investor: no expense ratio, no GST, a fixed 2.50 per cent annual coupon that no private instrument could replicate, and---until the 2026 Budget---complete exemption from capital-gains tax on redemption. An investor comparing a gold ETF (which charges an expense ratio of up to 1 per cent and subjects capital gains to tax) with an SGB (which offers an additional 2.50 per cent annual income and exempts capital gains entirely) faced an obvious choice. The combined advantage of SGBs over gold ETFs---roughly 3--3.5 percentage points per year in after-tax returns---was large enough to redirect demand systematically.
+	
+	\subsection{Evidence of displacement}
+	
+	Table \ref{tab:sgb_etf_imports} presents the trend in SGB issuance, gold ETF assets under management, and gold imports over the period FY2012 to FY2024.
+	
+	The mechanism driving displacement was straightforward: on every metric a retail
+	investor would use to compare gold-linked instruments, SGBs dominated.
+	
+	\begin{table}[htbp]
+		\caption{Investor returns: SGB vs Gold ETF vs Nifty~50 (selected tranches).}
+		\label{tab:returns}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}RRRRRR@{}}
+			\toprule
+			Issue date
+			& SGB abs. return
+			& SGB XIRR
+			& ETF abs. return
+			& ETF XIRR
+			& Nifty abs. return
+			& Nifty XIRR \\
+			\midrule
+			30-Nov-15
+			& 128.5\%
+			& 12.9\%
+			& 129.0\%
+			& 10.9\%
+			& 155.4\%
+			& 12.4\% \\
+			
+			08-Feb-16
+			& 141.2\%
+			& 13.6\%
+			& 103.9\%
+			& 9.3\%
+			& 194.9\%
+			& 14.5\% \\
+			
+			05-Aug-16
+			& 122.4\%
+			& 12.6\%
+			& 96.9\%
+			& 8.8\%
+			& 180.6\%
+			& 13.8\% \\
+			
+			17-Mar-17
+			& 193.0\%
+			& 16.1\%
+			& 181.0\%
+			& 13.8\%
+			& 154.9\%
+			& 12.4\% \\
+			
+			16-Oct-17
+			& 325.1\%
+			& 21.4\%
+			& 290.4\%
+			& 18.6\%
+			& 151.3\%
+			& 12.2\% \\
+			
+			04-Dec-17
+			& 333.0\%
+			& 21.6\%
+			& 301.8\%
+			& 19.0\%
+			& 158.6\%
+			& 12.6\% \\
+			
+			01-Jan-18
+			& 368.1\%
+			& 22.8\%
+			& 315.5\%
+			& 19.5\%
+			& 152.3\%
+			& 12.3\% \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Source: RBI (SGB issue and redemption prices), NSE India (Nifty~50), and GOLDBEES ETF NAV. XIRR accounts for the semi-annual coupon payments on SGBs. The first five tranches carried a coupon rate of 2.75\% p.a.; subsequent tranches carry 2.50\% p.a.}
+	\end{table}
+	
+	As Table~\ref{tab:returns} shows, SGB returns exceeded gold ETF returns across every tranche, by 2--4 percentage points in XIRR terms, owing to the fixed coupon and capital-gains tax exemption. Any tax-aware investor comparing the two instruments faced an unambiguous choice. The aggregate consequence of that choice is visible in the AUM data below.
+	
+	\begin{table}[htbp]
+		\caption{SGB issuance, gold ETF AUM, and gold imports (FY2012--2025).}
+		\label{tab:sgb_etf_imports}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}RRRR@{}}
+			\toprule
+			FY
+			& SGB raised (\INR{}Cr.)
+			& Gold ETF AUM (\INR{}Cr.)
+			& Gold imports (\INR{}Cr.)
+			& Change in imports (\%) \\
+			\midrule
+			2012 & ---    & 9,516  & 2,69,901 & ---      \\
+			2013 & ---    & 11,867 & 2,92,153 & $+8.2\%$  \\
+			2014 & ---    & 9,100  & 1,66,243 & $-43.1\%$ \\
+			2015 & ---    & 6,997  & 2,09,927 & $+26.3\%$ \\
+			2016 & 1,318  & 6,335  & 2,07,880 & $-1.0\%$  \\
+			2017 & 3,481  & 5,643  & 1,84,439 & $-11.3\%$ \\
+			2018 & 1,895  & 4,860  & 2,17,072 & $+17.7\%$ \\
+			2019 & 643    & 4,612  & 2,29,537 & $+5.7\%$  \\
+			2020 & 2,316  & 6,743  & 1,99,250 & $-13.2\%$ \\
+			2021 & 16,049 & 14,162 & 2,54,288 & $+27.6\%$ \\
+			2022 & 12,991 & 18,595 & 3,44,093 & $+35.3\%$ \\
+			2023 & 6,551  & 21,837 & 2,80,479 & $-18.5\%$ \\
+			2024 & 27,031 & 28,399 & 3,77,249 & $+34.5\%$ \\
+			2025 & ---    & 52,714 & 4,89,750 & $+29.8\%$ \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Source: RBI (SGB issuance data), AMFI (Gold ETF AUM, end-of-fiscal-year), and Ministry of Commerce (gold imports).}
+	\end{table}
+	
+	Three patterns emerge from this data.
+	
+	\textit{First}, the gold ETF market contracted sharply in the years immediately following the SGB launch. Gold ETF AUM fell from \INR{}11,867 crore in FY2013 to \INR{}4,612 crore in FY2019---a decline of over 60 per cent. This period coincides precisely with the combined effect of the post-2013 policy tightening (the 20:80 import rule, duty hikes) and the introduction of SGBs. While part of the ETF decline reflects the unwinding of the import restrictions that had temporarily boosted ETF demand in FY2013, the sustained decline through FY2019---well after those restrictions were withdrawn---suggests that SGBs were absorbing demand that would otherwise have flowed to ETFs. The timing is telling: SGB issuances grew from \INR{}1,318 crore in FY2016 to \INR{}3,481 crore in FY2017, precisely when ETF AUM was falling most steeply.
+	
+	\textit{Second}, gold imports did not decline in any sustained manner. After the sharp drop in FY2014 (driven by the 20:80 rule and duty hikes, not by SGBs, which had not yet been launched), gold imports recovered to \INR{}2,09,927 crore in FY2015 and fluctuated around \INR{}2,00,000--2,30,000 crore through FY2020, before surging to record levels in FY2022 and FY2024. The total amount raised through SGBs over nine years (approximately \INR{}72,000 crore, or roughly \INR{}8,000 crore per year on average) represents less than 4 per cent of average annual gold imports during this period. A substitution effect of this magnitude is too small to alter the structural dynamics of India's gold demand or its current account, which was the scheme's stated objective.
+	
+	\textit{Third}, gold ETF AUM began to recover from FY2020 onward---when gold prices began their sustained rally---and accelerated sharply after the government stopped issuing new SGB tranches in February~2024 (FY2024), nearly doubling to \INR{}52,714 crore by the end of FY2025. By end-2025, gold ETF AUM had surged to approximately \INR{}1,28,000 crore, while gold and silver ETFs combined crossed \INR{}2~lakh crore by January 2026.\footnote{Business Standard, ``Gold, silver ETF assets jump fourfold in 2025, top \INR{}2 trillion,'' AMFI data, Dec 2025 \citep{AMFI2025}.} The near-simultaneous discontinuation of SGBs and the explosive growth of gold ETFs is not conclusive evidence of a causal relationship, but it is consistent with the displacement hypothesis: once the state-subsidised competitor was removed, private instruments captured the demand.
+	
+	\subsection{Two channels of distortion}
+	
+	The SGB scheme distorted the gold financial ecosystem through two distinct channels.
+	
+	The first is the direct crowding-out of gold ETFs through superior, state-subsidised terms. This is the mechanism discussed above. By offering a return structure that no private instrument could match---a combination of the full gold-price return, a 2.50 per cent annual coupon, and tax-free capital gains---the government ensured that any rational, tax-aware investor would prefer SGBs over ETFs. The result was a decade-long suppression of the ETF market's growth trajectory, precisely during the period when gold financialisation was beginning to take hold among Indian retail investors.
+	
+	The second is the delinking of financial gold demand from the physical market. When an investor buys a gold ETF, the fund manager purchases physical gold, influencing imports, demand, and market prices. When an investor buys an SGB, the government collects rupees; no gold changes hands. SGBs thus create financial claims on gold without generating any corresponding physical market activity. Over time, this drives a wedge between the financial and physical gold markets, weakening the nascent discipline of market-based gold price discovery in India.
+	
+	% ============================================================
+	% 6. Macroeconomic fragility: Rollover risk and comparative lessons
+	% ============================================================
+	\section{Macroeconomic fragility: Rollover risk and comparative lessons}
+	\label{sec:macroeconomic}
+	
+	\subsection{The risk transfers that SGBs accomplish}
+	
+	Consider the counterfactual that motivated the scheme. Without SGBs, a household wishing to hold gold as a savings instrument purchases physical gold, which must be imported. The household bears the gold-price risk (it gains if prices rise, loses if they fall), and the economy bears the current-account cost (foreign exchange outflows, rupee depreciation pressure). The SGB scheme was designed to sever the second link: by offering a financial substitute, it aimed to let households hold gold-linked returns without generating import demand.
+	
+	In this the scheme partially succeeds---an investor who buys an SGB instead of physical gold does not trigger a gold import. But the gold-price risk does not vanish; it is transferred. The household no longer bears it; the Government of India does. The investor receives the full gold-price appreciation at redemption regardless of what has happened to the government's fiscal position. The sovereign has, in effect, written a put option on gold to every SGB holder: the government's liability rises with gold prices, while its assets (general tax revenue, denominated in rupees) are uncorrelated with gold. The empirical sovereign debt literature confirms this asymmetry: commodity terms-of-trade volatility is among the strongest predictors of elevated sovereign spreads in emerging markets. \citep{Aizenman2016, Hilscher2010}
+	
+	This is not a hedge; it is a naked position.\footnote{There is an irony here that deserves acknowledgement. The same government that holds an unhedged, commodity-indexed position on its sovereign balance sheet has, through SEBI, repeatedly cautioned retail investors against speculative participation in Futures and Options (F\&O) markets, citing the risks of leveraged, unhedged exposures. SEBI's 2024 study found that 93 per cent of individual F\&O traders incurred losses. \citep{SEBI2024_FO_Losses} The state's advice to its citizens---do not take naked positions in derivatives---is precisely the advice it did not follow in designing the SGB scheme.} The government has assumed one side of a commodity exposure without holding any offsetting asset, derivative, or reserve fund. The asymmetry is the defining structural feature of the SGB programme.\footnote{From the retail investor's perspective, the SGB has been an exceptional investment: sovereign-guaranteed, tax-free capital gains, a 2.50 per cent coupon, and annualised returns exceeding 20 per cent on later tranches. The lesson, however, is uncomfortable. These returns were funded not by any productive economic activity but by a transfer from future taxpayers to present bondholders. Every rupee of gold-price appreciation paid to an SGB investor is a rupee that the government must raise from the Consolidated Fund---ultimately, from tax revenue. The retail investor's gain is, in this precise sense, the taxpayer's loss.}
+	
+	\subsection{The redirected feedback loop}
+	
+	Section \ref{sec:introduction} described the self-reinforcing loop through which gold demand widens the CAD, weakens the rupee, raises the rupee price of gold, and thereby stimulates further demand. SGBs were designed to interrupt this loop at the import stage. But the scheme's design creates a parallel loop on the fiscal side, which operates through the same underlying forces.
+	
+	When global gold prices rise---driven by geopolitical uncertainty, monetary easing in advanced economies, or central bank reserve diversification---the rupee-denominated gold price rises as well. If the rupee simultaneously depreciates (as it typically does when gold rallies, since both reflect risk-off sentiment and dollar strength), the combined effect on rupee gold prices is multiplicative. A 50 per cent rise in the dollar gold price combined with a 20 per cent rupee depreciation produces a nearly 80 per cent increase in the rupee-denominated redemption liability.\footnote{$(1.50 \times 1.20) - 1 = 0.80 = 80\%$.} This is precisely the stress scenario in which fiscal space is most constrained: the government's revenue base is rupee-denominated, but its SGB liabilities are indexed to an internationally determined commodity price amplified by currency weakness.
+	
+	\begin{figure}[ht]
+		\caption{The fiscal feedback loop created by SGBs. Compare with Figure~\ref{fig:gold-cad-loop} (Section \ref{sec:introduction}), which shows the original current-account loop that SGBs were designed to break.}
+		\label{fig:fiscal_loop}
+		\centering
+		\begin{tikzpicture}[
+			node distance=2.2cm,
+			every node/.style={draw, rounded corners, text width=3.4cm, align=center, minimum height=1cm, font=\small},
+			arrow/.style={-{Stealth[length=3mm]}, thick}
+			]
+			\node (gold) {Global gold price $\uparrow$};
+			\node (rupee) [right=of gold] {Rupee depreciates};
+			\node (liability) [below=of rupee] {SGB redemption liability $\uparrow$ \\ (in rupee terms)};
+			\node (fiscal) [left=of liability] {Fiscal pressure $\uparrow$; \\ borrowing needs $\uparrow$};
+			
+			\draw[arrow] (gold) -- node[draw=none, text width=2.5cm, above, font=\footnotesize\itshape, minimum height=0pt] {Risk-off; dollar strength} (rupee);
+			\draw[arrow] (rupee) -- node[draw=none, text width=2.8cm, right, font=\footnotesize\itshape, minimum height=0pt] {Multiplicative effect on rupee gold price} (liability);
+			\draw[arrow] (liability) -- (fiscal);
+			\draw[arrow] (fiscal) -- node[draw=none, text width=3cm, left, font=\footnotesize\itshape, minimum height=0pt] {Weaker fiscal position; potential credit deterioration} (gold);
+		\end{tikzpicture}
+	\end{figure}
+	
+	The original loop (Figure~\ref{fig:gold-cad-loop}) operated through the current account: gold imports $\rightarrow$ CAD widens $\rightarrow$ rupee depreciates $\rightarrow$ gold becomes more attractive $\rightarrow$ more imports. The redirected loop (Figure~\ref{fig:fiscal_loop}) operates through the fiscal account: gold prices rise $\rightarrow$ rupee depreciates $\rightarrow$ SGB liabilities spike $\rightarrow$ fiscal pressure increases $\rightarrow$ sovereign risk perception may worsen, reinforcing the same forces. The macroeconomic exposure has not been eliminated; it has been relocated from households (who chose to bear it voluntarily) to the exchequer (which bears it on behalf of all taxpayers).
+	
+	\subsection{Rollover dependence}
+	
+	The structural fragility is compounded by the scheme's implicit rollover dynamics. Between FY2016 and FY2024, the government issued approximately \INR{}72,000 crore worth of SGBs across 67 tranches. Each tranche matures in eight years, with interim redemption options from the fifth year. As early tranches matured and required large payouts---amplified by gold-price appreciation---the government financed these redemptions from the Consolidated Fund, which was simultaneously receiving proceeds from new SGB issuances.
+	
+	This is not, in itself, problematic; all government debt programmes involve rollover. The concern is that SGB rollovers are qualitatively different from G-sec rollovers. When a conventional G-sec matures, the redemption amount is known at issuance. The government can budget for it with certainty. When an SGB matures, the redemption amount depends on the gold price at that date---a variable the government cannot predict, control, or hedge. The government's own budget documents reflect this difficulty. Under the 2015 design, the Gold Reserve Fund was to bear the gold-price risk, financed by the interest saved by issuing SGBs instead of G-secs (Section~\ref{sec:introduction}). In practice, transfers to the fund stayed small while the scheme was issuing: \INR{}68 crore in FY2016-17, \INR{}325 crore in FY2018-19, \INR{}1,825 crore in FY2021-22, \INR{}2,425 crore in FY2022-23, and \INR{}3,553 crore in FY2023-24. They then jumped to \INR{}28,606 crore in FY2024-25 (revised estimate), the first year without new issuance, before falling back to a budgeted \INR{}697 crore for FY2025-26 \citep{NDG2018_19, NDG2020_21, NDG2023_24, NDG2024_25, NDG2025_26}.\footnote{See also ThePrint, ``How govt bet on gold bonds, got hit by 930\% spike in liabilities \& is now furiously backtracking,'' March~3, 2025.} Money was set aside in earnest only after the scheme had closed, not as the liability accrued. Any redemption obligations exceeding these provisions must be met from resources not originally earmarked for the purpose.
+	
+	The broader internal debt classification reported by the CAG further compounds this opacity: SGBs are subsumed within a residual \textit{Others} category that also includes the Gold Monetisation Scheme, making disaggregated monitoring of commodity-indexed liabilities impossible without bespoke data requests (see Appendix~\ref{appendix:internal-debt}).
+	
+	The rollover concern becomes acute when one considers the maturity profile. The bulk of SGB issuance occurred in FY2021--24 (approximately \INR{}62,000 crore), during a period of elevated gold prices. These tranches will begin maturing from FY2029 onward. If gold prices remain at or above current levels, the redemption liabilities on these tranches will be substantially larger---both in absolute terms and as a share of the government's annual borrowing programme---than anything the exchequer has faced so far from the SGB scheme.
+	
+	\subsection{Comparison with commodity-indexed sovereign debt elsewhere}
+	
+	India's SGB programme is unusual, though not unique, in its exposure to commodity-price risk. Several emerging economies have issued debt linked to commodity prices or foreign currencies, with mixed results.
+	
+	Chile's inflation-indexed bonds (\textit{bonos tesoreria UF}), denominated in a unit linked to the consumer price index, represent the most successful model. But Chile's framework includes a structural copper stabilisation fund (the Economic and Social Stabilization Fund, or FEES), which accumulates fiscal surpluses during commodity booms and draws them down during busts. The indexed liabilities are thus matched, at least partially, by a counter-cyclical asset. India's SGB scheme has no such counterpart. The broader literature on state-contingent sovereign debt instruments suggests that indexation can in principle reduce fiscal pro-cyclicality, but only when the indexed variable reflects the sovereign's own fiscal capacity — as in GDP-indexed bonds — rather than an externally determined commodity price the sovereign cannot control or hedge \citep{Borensztein2004}.
+	
+	The more cautionary precedents come from Latin America in the 1970s and 1980s, when several countries issued debt denominated in foreign currencies or indexed to external prices, believing this would stabilise their economies by signalling credibility to investors. When global shocks hit---oil price collapses, US interest rate hikes---these indexed liabilities exploded relative to domestic revenue, contributing to sovereign defaults and the ``lost decade'' of Latin American growth. The mechanism was straightforward: the liabilities were indexed to variables the sovereign could not control, while the assets (tax revenue) were not.
+	
+	India's fiscal system is deeper and more credible than those of 1980s Latin America, and the SGB programme is a small share of total government debt. A default on SGBs is not a realistic concern. But the structural logic---issuing liabilities indexed to an external price without building corresponding assets---is the same. The lesson from these episodes is not about default risk but about the erosion of fiscal discipline that follows when governments can borrow without transparent cost signals. SGBs enabled the Government of India to borrow at an apparently low nominal coupon (2.50 per cent) while quietly accumulating a much larger, gold-indexed liability. The true cost became visible only when gold prices moved sharply against the government's implicit position.
+	
+	% ============================================================
+	% 7. Policy adjustments, institutional lessons, and the path forward
+	% ============================================================
+	\section{Policy adjustments, institutional lessons, and the path forward}
+	\label{sec:policy_adjustments}
+	
+	\subsection{The government's reassessment}
+	
+	The government's reassessment of the SGB scheme has been incremental but directionally clear.
+	
+	The first signal came in the Union Budget for 2024--25 (July~2024), which reduced the gold import duty from 15 per cent to 6 per cent. While presented as a measure to curb smuggling and reduce domestic gold prices, the duty cut had a notable side effect: it made physical gold purchases more attractive relative to SGBs, effectively undercutting the scheme's core value proposition. The RBI issued no new SGB tranches after February~2024. (The duty cut was itself reversed in May~2026; see Section~\ref{sec:policy_adjustments}.)
+	
+	The second signal came in the Union Budget for 2025--26 (February~2025). Finance Minister Nirmala Sitharaman confirmed that no new SGBs would be issued. When asked whether this signalled the end of the scheme, she responded: ``Yes, in a way.'' Economic Affairs Secretary Ajay Seth provided the analytical rationale: SGBs had been ``a fairly high-cost borrowing for the government,'' and ``the government has chosen not to follow that path.''
+	
+	The third adjustment came in the Union Budget for 2026--27, which narrowed the capital-gains tax exemption on SGBs. Under the revised rules, the exemption applies only to bonds purchased at original issue (primary subscription) and held until maturity. Bonds acquired in the secondary market, or redeemed prematurely, are now subject to capital-gains tax. Table \ref{tab:tax_changes} summarises the change.
+	
+	\begin{table}[htbp]
+		\caption{Changes in tax treatment of SGBs (Budget 2026).}
+		\label{tab:tax_changes}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.46\textwidth}RR@{}}
+			\toprule
+			Scenario
+			& Before Budget 2026
+			& After Budget 2026 \\
+			\midrule
+			Primary subscription, held to maturity
+			& Tax-free
+			& Tax-free \\
+			
+			Secondary market purchase, held to maturity
+			& Tax-free
+			& Taxable \\
+			
+			Premature redemption (after 5th year)
+			& Tax-free
+			& Taxable \\
+			
+			Sale in secondary market
+			& Taxable
+			& Taxable \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{Source: Union Budget 2026--27 documents.}
+	\end{table}
+	
+	Table \ref{tab:sgb_timeline} in Appendix~\ref{appendix:timeline} provides a consolidated chronology of these adjustments alongside the NITI Aayog's early warning in 2018 and the recent SEBI regulatory developments in gold ETF infrastructure.
+	
+	These three adjustments---the duty cut, the discontinuation of new issuances, and the tax narrowing---constitute an implicit acknowledgement by the government that the scheme's design was fiscally unsustainable. The Secretary's characterisation of SGBs as ``high-cost borrowing'' is precisely the conclusion reached independently in Section \ref{sec:costframework} of this paper.
+	
+	\subsection{A recurring pattern: the state as financial product designer}
+	
+	The SGB episode is not an isolated instance. The Government of India has a documented history of designing retail financial products that offer returns the state cannot sustainably deliver, generate large contingent liabilities, and require costly unwinding when market conditions move against the implicit assumptions.
+	
+	The most instructive precedent is the \textbf{UTI US-64 crisis of 2001}. Unit Scheme 1964, the flagship product of the Unit Trust of India, operated for nearly four decades as a quasi-assured-return instrument. Its repurchase price was set administratively by UTI rather than derived from the market value of its underlying portfolio. Investors treated it as a safe, government-backed savings product. When equity markets declined sharply in 2001, the gap between the administered repurchase price (\INR{}14.25 per unit) and the actual NAV (\INR{}6 per unit when first disclosed in January~2002) proved unsustainable. UTI suspended redemptions in July~2001, triggering a crisis that affected approximately 20~million investors. The government ultimately approved a bailout package of \INR{}14,561 crore, and UTI was bifurcated into a regulated mutual fund (UTI MF, under SEBI) and a legacy entity (SUUTI) to manage the distressed assets.\footnote{See, among others, the Joint Parliamentary Committee Report on the UTI crisis \cite{JPC2003} ; and ``UTI Scam 2001: How India's Biggest Financial Scandal Shook Investors,'' \textit{Lemonn}, March~25, 2025.}
+	
+	The structural parallel with SGBs is striking. In both cases, the state created a retail financial product whose returns were linked to a market variable (equity prices for US-64; gold prices for SGBs) that the state did not control and could not hedge. In both cases, the product was marketed to retail investors with an implicit or explicit sovereign guarantee. In both cases, the true cost of the guarantee became visible only when market prices moved sharply against the embedded assumption (falling equities for US-64; rising gold for SGBs). And in both cases, the product's popularity---driven precisely by the state subsidy---ensured that the eventual fiscal cost would be large.
+	
+	The \textbf{National Small Savings Fund (NSSF)} represents a second, more persistent version of the same pattern. For decades, interest rates on instruments such as the Public Provident Fund (PPF), National Savings Certificates (NSC), and Kisan Vikas Patras were set administratively at levels above the market-clearing rate. This generated a persistent fiscal drag: the government borrowed from small savers at above-market rates while investing the proceeds in government securities yielding less. The Shyamala Gopinath Committee (2011) recommended that small-savings rates be benchmarked to G-sec yields, a reform that has been implemented only partially.\footnote{Report of the Committee on Comprehensive Review of the National Small Savings Fund (Chairman: Smt.\ Shyamala Gopinath), Ministry of Finance, 2011.}
+	
+	The common thread across these episodes is not incompetence but a structural incentive problem. When the state acts simultaneously as regulator, product designer, and guarantor, it faces no market discipline on the pricing of risk. A private issuer that offered SGB-like terms---a fixed coupon, full commodity-price appreciation, tax-free capital gains, and a sovereign guarantee---would be unable to find counterparties willing to bear the other side of the trade at that price. The state can do so only because it can socialise the cost across future taxpayers. This is not a market transaction; it is an intergenerational transfer disguised as a financial product.
+	
+	\subsection{Implications for instrument design}
+	
+	The analysis in Sections~\ref{sec:substitution_distortion}--\ref{sec:macroeconomic} yields a finding that goes beyond the choice of instrument. The government deployed two distinct policy tools against the gold-CAD problem over the past decade. Neither succeeded.
+	
+	The first was the customs duty. Import duties on gold were raised from 4 per cent in 2012 to 10 per cent in 2013, and further to 15 per cent by July 2022. The rationale was straightforward: higher border taxes would discourage gold imports and narrow the current account deficit. Gold imports remained large and volatile throughout the high-duty decade, fluctuating between \INR{}1,84,000 crore and \INR{}3,44,000 crore (Table \ref{tab:sgb_etf_imports}). Meanwhile, elevated duties fuelled a substantial grey market in gold, eroding compliance and customs revenue without achieving the intended substitution.\footnote{The World Gold Council noted that the wide gap between domestic and international gold prices, driven by high import duties, had created significant incentives for unofficial imports. \citep{WGC2024_gold_import_duty_india}.}
+	
+	The second was the SGB scheme itself. Conceived in part as a complementary approach---redirecting household demand toward a financial substitute rather than taxing imports at the border---the scheme raised approximately \INR{}72,000 crore over nine years (FY2016--FY2024). As Section \ref{sec:substitution_distortion} documented, this represented less than 4 per cent of average annual gold imports during the period. Gold imports reached a record \INR{}3,77,249 crore in FY2024. The substitution effect, if any, was too small to register in the aggregate data.
+	
+	The government's eventual decision to cut import duty from 15 per cent to 6 per cent in the Union Budget of July 2024---primarily to curb the smuggling premium that elevated duties had created---amounted to a concession that the tariff approach had run its course. The concession did not last. On 13~May 2026 the duty was raised again from 6 to 15 per cent, restoring the level that had prevailed before the 2024 cut \citep{WGC2026_import_tightening}. The reversal suggests that the instinct to treat the symptom at the border persists, even after a decade in which high duties failed to curb imports. The discontinuation of new SGB issuances, with the government's own officials acknowledging the scheme had become ``a fairly high-cost borrowing,'' represented the equivalent concession on the financial-substitute approach.
+	
+	The sequential failure of both instruments points to a harder conclusion than a simple critique of instrument choice. Indian household demand for gold is driven by deep structural factors---financial underdevelopment, the absence of credible alternative stores of value for large segments of the population, inflation hedging, and cultural practice---that neither a border tariff nor a state-designed financial substitute has proved capable of rewiring. The lesson from the SGB episode is therefore not merely that the government chose the wrong instrument. It is that it chose the \textit{most fiscally dangerous} instrument to address a problem that no instrument of this kind was likely to solve. A second observation follows directly. Had the government wished to retain the SGB framework despite these structural constraints, even a partial hedge---using a fraction of proceeds to purchase gold or gold-linked derivatives---would have reduced the naked exposure documented in Section \ref{sec:macroeconomic}. The absence of any such hedge is what made the scheme's fiscal cost entirely dependent on a market variable the government could not control.
+	
+	% ============================================================
+	% 8. Conclusion
+	% ============================================================
+	\section{Conclusion}
+	\label{sec:conclusion}
+	
+	The Sovereign Gold Bond scheme was conceived as an elegant solution to a persistent macroeconomic problem: India's chronic gold imports, the current-account pressure they generate, and the self-reinforcing feedback loop between gold demand, the trade deficit, and rupee depreciation. The scheme's architects designed an instrument that offered households everything they sought from gold---price appreciation, safety, and liquidity---while promising the exchequer a low-cost borrowing channel and the external sector relief from import pressure. That the scheme attracted \INR{}72,000 crore over nine years testifies to the appeal of this design. That the government quietly discontinued it in 2024, with its own officials acknowledging it had become ``a fairly high-cost borrowing,'' testifies to the design's fundamental flaw.
+	
+	This paper has identified that flaw with some precision. The SGB is a commodity-indexed sovereign liability issued without a corresponding hedge, reserve, or sinking fund. Its cost is determined not by the government's borrowing needs or creditworthiness but by the international price of gold, amplified by rupee depreciation---variables the Indian state can neither predict nor control. Our estimates show that across the 24 tranches for which redemption data is available, the net excess fiscal cost relative to conventional government borrowing at 7 per cent amounted to approximately \INR{}6,009 crore---roughly 84 per cent of the \INR{}7,124 crore raised. Not a single tranche fell below the break-even gold-appreciation rate of 4.67 per cent. The scheme did not meaningfully reduce gold imports: total SGB issuance over nine years amounted to less than 20 per cent of a single year's gold import bill. And by offering state-subsidised terms that no private instrument could match, SGBs suppressed the growth of the gold ETF market during a critical decade of financial deepening.
+	
+	The broader lesson is institutional. When the state enters financial markets as both regulator and participant, offering products whose risks it cannot price because it faces no market discipline, the resulting liabilities are borne by future taxpayers who had no voice in the transaction. The SGB scheme joins a longer lineage of Indian financial products---from UTI's US-64 to administered small-savings rates---in which the state underpriced the risks it assumed, discovered the true cost only when market conditions moved against it, and left the fiscal system to absorb the consequences. The analytical finding of this paper is not that the government should never intervene in gold markets, but that it should not do so by writing open-ended commodity-indexed liabilities on its own balance sheet. Tax reform, duty adjustments, and the strengthening of market-based instruments such as gold ETFs and the India International Bullion Exchange offer paths to gold financialisation that do not require the sovereign to take the other side of a commodity bet.
+	
+	Gold, in India, has always symbolised a form of trust---trust in value, continuity, and the ability to hold wealth outside the reach of inflation or governance failure. The SGB scheme sought to transplant that trust into a sovereign framework. The evidence suggests that when the framework rests on an unhedged fiscal exposure rather than on institutional credibility, it risks eroding the very trust it was designed to harness.
+	
+	% ============================================================
+	% REFERENCES
+	% ------------------------------------------------------------
+	% Starts a new page and prints every cited entry from
+	% references.bib under a "References" heading.
+	% ============================================================
+	\cpfreferences
+	
+	% ============================================================
+	% APPENDICES
+	% ------------------------------------------------------------
+	% Letters the sections and restarts float numbering at A1.
+	% ============================================================
+	\cpfappendix
+	
+	% ------------------------------------------------------------
+	% Appendix A
+	% ------------------------------------------------------------
+	\section{Internal debt structure of the union government (2019--24)}
+	\label{appendix:internal-debt}
+	
+	Table \ref{tab:internal_debt} reproduces the composition of the Union
+	Government's internal debt as reported in the Comptroller and
+	Auditor General of India's audit of Union Government Finance Accounts
+	for FY2023--24 (Report No.~16 \cite{cag2025}). Sovereign Gold Bonds and
+	the Gold Monetisation Scheme are classified under the residual
+	\textit{Others} head; their combined outstanding grew from
+	\textsf{\INR}94{,}059 crore in FY2019--20 to
+	\textsf{\INR}1{,}37{,}383 crore in FY2023--24, a
+	46~per cent increase over the five-year window.
+	
+	\begin{table}[htbp]
+		\caption{Internal debt of the Union Government: Composition and trend (\INR{}crore).}
+		\label{tab:internal_debt}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}RRRRRR@{}}
+			\toprule
+			Period
+			& Market loans
+			& Treasury bills
+			& Issued securities
+			& Compensation and other bonds
+			& Others$^{\dagger}$
+			& Total internal debt \\
+			\midrule
+			2019--20
+			& 59{,}86{,}127
+			& 6{,}13{,}321
+			& 12{,}73{,}757
+			& 53{,}226
+			& 94{,}059
+			& 80{,}20{,}490 \\
+			
+			2020--21
+			& 71{,}35{,}144
+			& 8{,}96{,}526
+			& 17{,}50{,}819
+			& 72{,}906
+			& 54{,}148
+			& 99{,}09{,}543 \\
+			
+			2021--22
+			& 80{,}26{,}725
+			& 9{,}73{,}964
+			& 23{,}07{,}666
+			& 85{,}643
+			& 68{,}345
+			& 1{,}14{,}62{,}343 \\
+			
+			2022--23
+			& 91{,}25{,}233
+			& 10{,}37{,}297
+			& 26{,}90{,}149
+			& 80{,}815
+			& 1{,}40{,}238
+			& 1{,}30{,}73{,}732 \\
+			
+			2023--24
+			& 1{,}02{,}12{,}883
+			& 11{,}39{,}179
+			& 31{,}43{,}909
+			& 64{,}823
+			& 1{,}37{,}383
+			& 1{,}46{,}98{,}177 \\
+			\bottomrule
+		\end{tabularx}
+		\sourcenote{$^{\dagger}$ Others includes the Gold Monetisation Scheme, Sovereign Gold Bonds, and other residual items. Issued securities include securities relating to International Financial Institutions, the National Small Savings Fund, Postal Life Insurance, Marketable Securities issued in Conversion of Special Securities, and Special Securities issued to Public Sector Banks. Compensation and other bonds include 10 per cent Relief Bonds. Source: Statement 14, Union Government Finance Accounts; reproduced from CAG Report No.~16 of 2025, \textit{Report on Union Government Accounts 2023--24}, Comptroller and Auditor General of India, New Delhi, 2025, Figure~2.26 (Section~2.8.1).}
+	\end{table}
+	
+	Two features of the table are analytically significant for the argument
+	in Section \ref{sec:macroeconomic}. First, SGBs and the Gold Monetisation Scheme are not
+	separately disclosed under existing budget classification; they are
+	subsumed within the opaque \textit{Others} head. This obscures the true
+	scale of commodity-indexed contingent liabilities on the sovereign
+	balance sheet and complicates any real-time assessment of fiscal
+	exposure to gold-price movements. Second, the total internal debt
+	grew by over 83 per cent during this five-year window---from
+	\textsf{\INR}80.2 lakh crore to \textsf{\INR}147 lakh crore---in
+	an environment of elevated gold prices, precisely the stress scenario
+	in which the \textit{Others} head absorbs disproportionate redemption
+	pressure.
+	
+	\clearpage
+	
+	% ------------------------------------------------------------
+	% Appendix B
+	% ------------------------------------------------------------
+	\section{Timeline of key SGB policy events (2015--2026)}
+	\label{appendix:timeline}
+	
+	Table \ref{tab:sgb_timeline} presents the chronology of legislative,
+	fiscal, and regulatory decisions that shaped the SGB scheme from
+	inception through discontinuation. Taken together, the events
+	illustrate a pattern in which corrective adjustments---duty cuts,
+	scheme discontinuation, tax narrowing---followed with a lag of several
+	years the design flaws identified in Section \ref{sec:policy_adjustments} of this paper.
+	
+	\begin{table}[htbp]
+		\caption{Chronology of SGB-related policy events (2015--2026).}
+		\label{tab:sgb_timeline}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.22\textwidth}Y@{}}
+			\toprule
+			Date
+			& Event
+			& Detail and significance \\
+			\midrule
+			
+			Nov 2015
+			& SGB Scheme launched
+			& Scheme launched on 5~November 2015; first tranche (2015-I) issued on 30~November 2015 (FY2016) at \INR{}2{,}684/gram under the Government Securities Act, 2006; coupon 2.75\% p.a. Stated objectives: substitute physical gold demand and financialise household savings. \citep{PIB2015} \\
+			
+			Feb 2018
+			& NITI Aayog Report on India's Gold Market
+			& The Committee to Transform India's Gold Market flagged that SGBs lacked physical gold backing or price-risk hedging, and recommended exploring corrective options---six years before the government's public acknowledgement of fiscal unsustainability. \citep{nitiaayog2018} \\
+			
+			2019--23
+			& Continued issuances; gold rally begins
+			& Rupee gold prices rose from approximately \INR{}3{,}200/gram in FY2019 to \INR{}5{,}600/gram in FY2023, consistently above the 4.67\% break-even threshold (Section~\ref{sec:costframework}), while the government continued issuing tranches without any hedge or sinking fund. \\
+			
+			Feb 2024
+			& Last SGB tranche issued
+			& SGB 2023--24 Series~IV was priced at \INR{}6{,}263/gram, raising approximately \INR{}8{,}000 crore. No further tranches had been announced as of March~2026. \\
+			
+			Jul 2024
+			& Gold import duty cut: 15\% $\to$ 6\%
+			& Union Budget 2024--25 reduced the customs duty on gold. The cut made physical gold more competitive relative to SGBs, highlighting the direct duty-adjustment instrument available to the government during the scheme's operation. \\
+			
+			Feb 2025
+			& Government confirms discontinuation
+			& Finance Minister Sitharaman confirmed that no new SGBs would be issued. DEA Secretary Ajay Seth described the scheme as ``a fairly high-cost borrowing'' and stated that the government had ``chosen not to follow that path.'' \citep{Outlook2025} \\
+			
+			Budget 2026
+			& Capital-gains tax exemption narrowed
+			& Union Budget 2026--27 restricted the capital-gains tax exemption to primary subscribers holding bonds to maturity; secondary-market buyers and premature redeemers became taxable. This partially corrected the structural tax advantage over gold ETFs (Table~\ref{tab:sgb_comparison}; Section~\ref{sec:costframework}). \\
+			
+			Mar 2026
+			& SEBI Master Circular: Gold ETF derivative allowance
+			& Effective 1~April 2026, Gold ETFs may invest up to 50\% of NAV in gold-related instruments (GDS, GMS, and ETCDs); GDS and GMS are sub-capped at 20\% of NAV, with the remainder deployable in gold-backed ETCDs. \citep{sebi2026} \\
+
+			May 2026
+			& Gold import duty raised: 6\% $\to$ 15\%
+			& On 13~May 2026 the customs duty on gold was raised back to 15 per cent, reversing the July~2024 cut and restoring the level that had prevailed through the high-duty decade. \citep{WGC2026_import_tightening} \\
+
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	% ============================================================
+	% CLOSING CATALOGUE PAGE
+	% ============================================================
+	\makecpfworkingpaperspage
+	
+\end{document}

@@ -1,0 +1,22 @@
+{
+ "goldbees.json": {
+  "updatedAt": "2026-12-01T16:48:21.562Z",
+  "lastObservation": "2026-12-01",
+  "rows": 2940
+ },
+ "gold_usd.json": {
+  "updatedAt": "2026-12-01T16:48:21.734Z",
+  "lastObservation": "2026-12-01",
+  "rows": 2995
+ },
+ "usdinr.json": {
+  "updatedAt": "2026-12-01T16:48:21.974Z",
+  "lastObservation": "2026-12-01",
+  "rows": 3101
+ },
+ "gsec.json": {
+  "updatedAt": "2026-12-01T16:48:22.076Z",
+  "lastObservation": "2026-10",
+  "rows": 142
+ }
+}
