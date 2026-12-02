@@ -52,7 +52,11 @@ yield" is selected. The default is the paper's fixed R = 7%.
 
 ## Deploying to GitHub Pages
 
-1. Put this folder in its own GitHub repository (the workflow lives in `.github/workflows/`).
-2. In the repository: **Settings → Pages → Source: GitHub Actions**.
-3. Push to `main`. The workflow builds and deploys on every push, and on weekdays at 19:00 IST fetches new market data,
-   commits it and redeploys. It also runs `npm run check` and stops if the model no longer matches the paper.
+The workflow is at the repository root, `.github/workflows/sgbtool-pages.yml` (GitHub only runs workflows from there),
+and builds this `SGBTOOL/` folder.
+
+1. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (any change under `SGBTOOL/`), or run the workflow from the **Actions** tab. The site is published at
+   `https://<user>.github.io/<repo>/`.
+3. On weekdays at 19:00 IST the workflow fetches new market data, commits it and redeploys. It also runs `npm run check`
+   and stops if the model no longer matches the paper.

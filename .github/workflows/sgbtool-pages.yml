@@ -1,10 +1,9 @@
-# Refreshes the market data in public/data/ every day and redeploys the
-# static dashboard to GitHub Pages. There is no backend: the site is plain
-# files, and this job is what keeps them current.
+# Builds the SGB dashboard in SGBTOOL/ and deploys it to GitHub Pages.
+# On weekdays it first refreshes the market data in SGBTOOL/public/data/
+# and commits it. There is no backend: the site is plain files.
 #
-# One-time setup in the GitHub repository:
-#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
-name: Update data and deploy
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+name: SGB dashboard - update data and deploy
 
 on:
   schedule:
@@ -12,6 +11,9 @@ on:
     - cron: '30 13 * * 1-5'
   push:
     branches: [main]
+    paths:
+      - 'SGBTOOL/**'
+      - '.github/workflows/sgbtool-pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+defaults:
+  run:
+    working-directory: SGBTOOL
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,6 +39,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: SGBTOOL/package-lock.json
 
       - run: npm ci
 
@@ -49,7 +56,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes."
           else
-            git commit -m "Update market data $(date -u +%Y-%m-%d)"
+            git commit -m "Update SGB dashboard market data $(date -u +%Y-%m-%d)"
             git push
           fi
 
@@ -60,7 +67,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: SGBTOOL/dist
 
   deploy:
     needs: build
