@@ -1,21 +1,21 @@
 {
  "goldbees.json": {
-  "updatedAt": "2026-12-12T06:40:10.276Z",
-  "lastObservation": "2026-12-10",
-  "rows": 2947
+  "updatedAt": "2026-12-15T10:55:15.730Z",
+  "lastObservation": "2026-12-15",
+  "rows": 2950
  },
  "gold_usd.json": {
-  "updatedAt": "2026-12-12T06:40:10.432Z",
-  "lastObservation": "2026-12-11",
-  "rows": 3003
+  "updatedAt": "2026-12-15T10:55:15.909Z",
+  "lastObservation": "2026-12-15",
+  "rows": 3005
  },
  "usdinr.json": {
-  "updatedAt": "2026-12-12T06:40:10.587Z",
-  "lastObservation": "2026-12-12",
-  "rows": 3110
+  "updatedAt": "2026-12-15T10:55:16.070Z",
+  "lastObservation": "2026-12-15",
+  "rows": 3111
  },
  "gsec.json": {
-  "updatedAt": "2026-12-12T06:40:10.910Z",
+  "updatedAt": "2026-12-15T10:55:16.254Z",
   "lastObservation": "2026-10",
   "rows": 142
  }
